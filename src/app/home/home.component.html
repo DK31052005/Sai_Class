@@ -1,0 +1,144 @@
+<section class="hero">
+    <div class="hero-overlay"></div>
+    <div class="container hero-content">
+        <h1>Unlock Your True Potential with <span class="highlight">Sai_Class</span></h1>
+        <p>Join the best tuition center for personalized learning and academic excellence. We build the foundation for a
+            bright future.</p>
+        <div class="hero-buttons">
+            <a routerLink="/courses" class="btn btn-primary">Explore Courses</a>
+            <a routerLink="/contact" class="btn btn-secondary">Book a Demo</a>
+        </div>
+    </div>
+</section>
+
+<!-- Features Section -->
+<section class="section-padding features">
+    <div class="container">
+        <div class="features-grid">
+            <div class="feature-card" *ngFor="let item of highlights">
+                <div class="icon-box">
+                    <i class="fas" [ngClass]="item.icon"></i>
+                </div>
+                <h3>{{ item.title }}</h3>
+                <p>{{ item.description }}</p>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- About Preview -->
+<section class="section-padding about-preview">
+    <div class="container">
+        <div class="about-grid">
+            <div class="about-image">
+                <img src="https://images.unsplash.com/photo-1522202176988-66273c2fd55f?ixlib=rb-4.0.3&auto=format&fit=crop&w=1000&q=80"
+                    alt="Students learning" width="600" height="400">
+            </div>
+            <div class="about-text">
+                <h4 class="sub-heading">About Us</h4>
+                <h2 class="section-title" style="text-align: left;">Committed to Excellence in Education</h2>
+                <p>At Sai_Class, we believe that every student has the potential to excel. Our personalized teaching
+                    methodology, combined with regular assessments and doubt-clearing sessions, ensures that no student
+                    is left behind.</p>
+                <ul class="check-list">
+                    <li><i class="fas fa-check-circle"></i> Small Batch Sizes</li>
+                    <li><i class="fas fa-check-circle"></i> Individual Attention</li>
+                    <li><i class="fas fa-check-circle"></i> Regular Progress Tracking</li>
+                </ul>
+                <a routerLink="/about" class="btn btn-primary">Learn More</a>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- Popular Courses -->
+<section class="section-padding courses-preview">
+    <div class="container">
+        <h2 class="section-title">Popular Courses</h2>
+        <p class="section-subtitle">Tailored courses designed to help students grasp complex concepts easily.</p>
+        <div class="courses-grid">
+            <div class="course-card" *ngFor="let course of courses">
+                <div class="course-img">
+                    <img [src]="course.image" [alt]="course.title">
+                </div>
+                <div class="course-content">
+                    <span class="badge">{{ course.class }}</span>
+                    <h3>{{ course.title }}</h3>
+                    <p>{{ course.description }}</p>
+                    <a routerLink="/courses" class="learn-more">View Details <i class="fas fa-arrow-right"></i></a>
+                </div>
+            </div>
+        </div>
+        <div style="text-align: center; margin-top: 40px;">
+            <a routerLink="/courses" class="btn btn-primary">View All Courses</a>
+        </div>
+    </div>
+</section>
+
+<!-- Testimonials Section -->
+<section class="section-padding testimonials-section">
+    <div class="container">
+        <h2 class="section-title">What Our Students Say</h2>
+        <p class="section-subtitle">Real success stories from our dedicated students and parents.</p>
+        <div class="testimonials-grid">
+            <div class="testimonial-card" *ngFor="let item of testimonials">
+                <div class="quote-icon"><i class="fas fa-quote-left"></i></div>
+                <p class="quote-text">{{ item.quote }}</p>
+                <div class="user-info">
+                    <img [src]="item.image" [alt]="item.name">
+                    <div>
+                        <h4>{{ item.name }}</h4>
+                        <span>{{ item.role }}</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- Gallery Section -->
+<section class="section-padding gallery-section">
+    <div class="container">
+        <h2 class="section-title">Campus Life</h2>
+        <p class="section-subtitle">A glimpse into our vibrant learning environment.</p>
+        <div class="gallery-grid">
+            <div class="gallery-item" *ngFor="let img of galleryImages">
+                <img [src]="img" alt="Gallery Image">
+                <div class="gallery-overlay">
+                    <i class="fas fa-search-plus"></i>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- Hall of Fame -->
+<section class="section-padding hall-of-fame-section">
+    <div class="container">
+        <h2 class="section-title">Hall of Fame</h2>
+        <p class="section-subtitle">Celebrating our top achievers.</p>
+        <div class="toppers-grid">
+            <div class="topper-card" *ngFor="let student of toppers">
+                <div class="topper-img">
+                    <img [src]="student.image" [alt]="student.name">
+                    <div class="rank-badge"><i class="fas fa-trophy"></i></div>
+                </div>
+                <h3>{{ student.name }}</h3>
+                <p class="topper-class">{{ student.class }}</p>
+                <div class="percentage">{{ student.percentage }}</div>
+            </div>
+        </div>
+    </div>
+</section>
+
+
+
+
+<!-- CTA Section -->
+<section class="section-padding cta-section">
+    <div class="container cta-content">
+        <h2>Ready to start your journey?</h2>
+        <p>Contact us today to schedule a free consultation and evaluation.</p>
+        <a routerLink="/contact" class="btn btn-secondary">Get in Touch</a>
+    </div>
+</section>

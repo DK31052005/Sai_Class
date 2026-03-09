@@ -1,0 +1,124 @@
+<div class="page-header">
+    <div class="header-content">
+        <a routerLink="/erp/students" class="back-link">
+            <i class="fa-solid fa-arrow-left"></i> Back to Students
+        </a>
+        <h1>Add New Student</h1>
+        <p class="subtitle">Enter the details below to register a new student.</p>
+    </div>
+</div>
+
+<div class="form-container glass-card">
+    <form [formGroup]="studentForm" (ngSubmit)="onSubmit()" class="erp-form">
+
+        <!-- Personal Details Section -->
+        <div class="form-section">
+            <h3 class="section-title"><i class="fa-solid fa-user"></i> Personal Details</h3>
+            <div class="form-grid">
+
+                <div class="form-group">
+                    <label for="name">Full Name <span class="required">*</span></label>
+                    <div class="input-wrapper">
+                        <i class="fa-solid fa-user-pen"></i>
+                        <input type="text" id="name" formControlName="name" placeholder="E.g. Rohan Sharma"
+                            [class.is-invalid]="studentForm.get('name')?.invalid && studentForm.get('name')?.touched">
+                    </div>
+                    @if (studentForm.get('name')?.invalid && studentForm.get('name')?.touched) {
+                    <span class="error-msg">Name is required (min 3 chars)</span>
+                    }
+                </div>
+
+                <div class="form-group">
+                    <label for="contactNumber">Contact Number <span class="required">*</span></label>
+                    <div class="input-wrapper">
+                        <i class="fa-solid fa-phone"></i>
+                        <input type="tel" id="contactNumber" formControlName="contactNumber"
+                            placeholder="+91 XXXXX XXXXX"
+                            [class.is-invalid]="studentForm.get('contactNumber')?.invalid && studentForm.get('contactNumber')?.touched">
+                    </div>
+                    @if (studentForm.get('contactNumber')?.invalid && studentForm.get('contactNumber')?.touched) {
+                    <span class="error-msg">Valid contact number is required</span>
+                    }
+                </div>
+            </div>
+        </div>
+
+        <hr class="divider">
+
+        <!-- Academic Details Section -->
+        <div class="form-section">
+            <h3 class="section-title"><i class="fa-solid fa-graduation-cap"></i> Academic Details</h3>
+            <div class="form-grid">
+
+                <div class="form-group">
+                    <label for="grade">Grade/Standard <span class="required">*</span></label>
+                    <div class="input-wrapper">
+                        <i class="fa-solid fa-book"></i>
+                        <select id="grade" formControlName="grade"
+                            [class.is-invalid]="studentForm.get('grade')?.invalid && studentForm.get('grade')?.touched">
+                            <option value="" disabled selected>Select Grade</option>
+                            <option value="9th">9th Grade</option>
+                            <option value="10th">10th Grade</option>
+                            <option value="11th">11th Grade</option>
+                            <option value="12th">12th Grade</option>
+                        </select>
+                    </div>
+                    @if (studentForm.get('grade')?.invalid && studentForm.get('grade')?.touched) {
+                    <span class="error-msg">Please select a grade</span>
+                    }
+                </div>
+
+                <div class="form-group">
+                    <label for="batch">Assigned Batch <span class="required">*</span></label>
+                    <div class="input-wrapper">
+                        <i class="fa-solid fa-users-viewfinder"></i>
+                        <select id="batch" formControlName="batch"
+                            [class.is-invalid]="studentForm.get('batch')?.invalid && studentForm.get('batch')?.touched">
+                            <option value="" disabled selected>Assign a Batch</option>
+                            <option value="9th Foundation">9th Foundation</option>
+                            <option value="10th Science - Morning">10th Science - Morning</option>
+                            <option value="10th Science - Evening">10th Science - Evening</option>
+                            <option value="11th Science">11th Science</option>
+                            <option value="12th Commerce">12th Commerce</option>
+                        </select>
+                    </div>
+                    @if (studentForm.get('batch')?.invalid && studentForm.get('batch')?.touched) {
+                    <span class="error-msg">Please assign a batch</span>
+                    }
+                </div>
+
+                <div class="form-group">
+                    <label for="status">Initial Status <span class="required">*</span></label>
+                    <div class="input-wrapper">
+                        <i class="fa-solid fa-toggle-on"></i>
+                        <select id="status" formControlName="status">
+                            <option value="Active">Active</option>
+                            <option value="Inactive">Inactive</option>
+                        </select>
+                    </div>
+                </div>
+
+                <div class="form-group">
+                    <label for="enrollmentDate">Enrollment Date <span class="required">*</span></label>
+                    <div class="input-wrapper">
+                        <i class="fa-solid fa-calendar-day"></i>
+                        <input type="date" id="enrollmentDate" formControlName="enrollmentDate">
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Form Actions -->
+        <div class="form-actions">
+            <a routerLink="/erp/students" class="btn btn-outline">Cancel</a>
+            <button type="submit" class="btn btn-gradient" [disabled]="isSubmitting">
+                @if (isSubmitting) {
+                <i class="fa-solid fa-spinner fa-spin"></i> Saving...
+                } @else {
+                <i class="fa-solid fa-check"></i> Register Student
+                }
+            </button>
+        </div>
+
+    </form>
+</div>

@@ -1,0 +1,82 @@
+<div class="erp-container" [class.sidebar-closed]="!isSidebarOpen">
+    <!-- Sidebar -->
+    <aside class="sidebar">
+        <div class="sidebar-header">
+            <div class="brand">
+                <i class="fa-solid fa-graduation-cap"></i>
+                <span>Sai ERP</span>
+            </div>
+        </div>
+
+        <nav class="sidebar-nav">
+            <a routerLink="/erp/dashboard" routerLinkActive="active" class="nav-item">
+                <i class="fa-solid fa-chart-pie"></i>
+                <span>Dashboard</span>
+            </a>
+            <a routerLink="/erp/students" routerLinkActive="active" class="nav-item">
+                <i class="fa-solid fa-users"></i>
+                <span>Students</span>
+            </a>
+            <a routerLink="/erp/teachers" routerLinkActive="active" class="nav-item">
+                <i class="fa-solid fa-chalkboard-user"></i>
+                <span>Faculty</span>
+            </a>
+            <a routerLink="/erp/batches" routerLinkActive="active" class="nav-item">
+                <i class="fa-solid fa-layer-group"></i>
+                <span>Batches</span>
+            </a>
+            <a routerLink="/erp/attendance" routerLinkActive="active" class="nav-item">
+                <i class="fa-solid fa-calendar-check"></i>
+                <span>Attendance</span>
+            </a>
+            <a routerLink="/erp/fees" routerLinkActive="active" class="nav-item">
+                <i class="fa-solid fa-indian-rupee-sign"></i>
+                <span>Fees</span>
+            </a>
+        </nav>
+
+        <div class="sidebar-footer">
+            <a routerLink="/" class="nav-item logout-btn">
+                <i class="fa-solid fa-arrow-right-from-bracket"></i>
+                <span>Exit ERP</span>
+            </a>
+        </div>
+    </aside>
+
+    <!-- Main Content -->
+    <main class="main-content">
+        <!-- Top Header -->
+        <header class="top-header">
+            <div class="header-left">
+                <button class="toggle-btn" (click)="toggleSidebar()">
+                    <i class="fa-solid fa-bars"></i>
+                </button>
+                <h2>Welcome Back, Admin!</h2>
+            </div>
+
+            <div class="header-right">
+                <div class="search-bar">
+                    <i class="fa-solid fa-search"></i>
+                    <input type="text" placeholder="Search students, batches...">
+                </div>
+                <button class="icon-btn notification-btn">
+                    <i class="fa-regular fa-bell"></i>
+                    <span class="badge">3</span>
+                </button>
+                <div class="user-profile">
+                    <img src="https://ui-avatars.com/api/?name=Admin+User&background=6366f1&color=fff"
+                        alt="Admin Profile">
+                    <div class="user-info">
+                        <span class="user-name">Admin User</span>
+                        <span class="user-role">Super Admin</span>
+                    </div>
+                </div>
+            </div>
+        </header>
+
+        <!-- Page Content -->
+        <div class="page-container">
+            <router-outlet></router-outlet>
+        </div>
+    </main>
+</div>

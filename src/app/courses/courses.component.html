@@ -1,0 +1,28 @@
+<div class="page-header">
+    <div class="container">
+        <h1>Our Courses</h1>
+        <p>Explore our wide range of courses designed to help students excel in their academic journey.</p>
+    </div>
+</div>
+
+<section class="section-padding">
+    <div class="container">
+        <div class="courses-grid">
+            <div class="course-card" *ngFor="let course of courses">
+                <div class="course-img">
+                    <img [src]="course.image" [alt]="course.title">
+                </div>
+                <div class="course-content">
+                    <div class="meta">
+                        <span class="badge">{{ course.class }}</span>
+                        <span class="duration"><i class="far fa-clock"></i> {{ course.duration }}</span>
+                    </div>
+                    <h3>{{ course.title }}</h3>
+                    <p>{{ course.description }}</p>
+                    <button class="btn btn-outline" (click)="openEnrollment()">Enroll Now</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+</section>

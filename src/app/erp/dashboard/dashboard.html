@@ -1,0 +1,148 @@
+<div class="dashboard-header">
+    <div class="header-content">
+        <h1>Dashboard Overview</h1>
+        <p class="subtitle">Monitor key metrics and today's activity</p>
+    </div>
+    <div class="header-actions">
+        <button class="btn btn-primary" title="Export Report">
+            <i class="fa-solid fa-download"></i> Export
+        </button>
+        <button class="btn btn-gradient">
+            <i class="fa-solid fa-plus"></i> New Batch
+        </button>
+    </div>
+</div>
+
+<div class="metrics-grid">
+    <!-- Total Students Card -->
+    <div class="metric-card glass-card">
+        <div class="card-icon blue-gradient">
+            <i class="fa-solid fa-user-graduate"></i>
+        </div>
+        <div class="card-details">
+            <h3>Total Students</h3>
+            <div class="value-row">
+                <span class="value">428</span>
+                <span class="trend positive"><i class="fa-solid fa-arrow-up"></i> 12%</span>
+            </div>
+        </div>
+    </div>
+
+    <!-- Active Batches Card -->
+    <div class="metric-card glass-card">
+        <div class="card-icon indigo-gradient">
+            <i class="fa-solid fa-layer-group"></i>
+        </div>
+        <div class="card-details">
+            <h3>Active Batches</h3>
+            <div class="value-row">
+                <span class="value">14</span>
+                <span class="trend neutral"><i class="fa-solid fa-minus"></i> 0%</span>
+            </div>
+        </div>
+    </div>
+
+    <!-- Faculty Staff Card -->
+    <div class="metric-card glass-card">
+        <div class="card-icon orange-gradient">
+            <i class="fa-solid fa-chalkboard-user"></i>
+        </div>
+        <div class="card-details">
+            <h3>Faculty Staff</h3>
+            <div class="value-row">
+                <span class="value">24</span>
+                <span class="trend positive"><i class="fa-solid fa-arrow-up"></i> 2%</span>
+            </div>
+        </div>
+    </div>
+
+    <!-- Monthly Revenue Card -->
+    <div class="metric-card glass-card">
+        <div class="card-icon green-gradient">
+            <i class="fa-solid fa-indian-rupee-sign"></i>
+        </div>
+        <div class="card-details">
+            <h3>Monthly Revenue</h3>
+            <div class="value-row">
+                <span class="value">₹3.2L</span>
+                <span class="trend positive"><i class="fa-solid fa-arrow-up"></i> 8%</span>
+            </div>
+        </div>
+    </div>
+</div>
+
+<div class="dashboard-content">
+    <div class="recent-activity glass-card">
+        <div class="card-header">
+            <h2>Recent Enrollments</h2>
+            <a href="#" class="view-all">View All</a>
+        </div>
+        <div class="activity-list">
+            <!-- Activity Item 1 -->
+            <div class="activity-item">
+                <div class="activity-icon student-icon">
+                    <i class="fa-solid fa-user-plus"></i>
+                </div>
+                <div class="activity-details">
+                    <h4>Rahul Sharma</h4>
+                    <p>Enrolled in 10th Grade Science - Morning Batch</p>
+                </div>
+                <span class="activity-time">2 hours ago</span>
+            </div>
+            <!-- Activity Item 2 -->
+            <div class="activity-item">
+                <div class="activity-icon fee-icon">
+                    <i class="fa-solid fa-receipt"></i>
+                </div>
+                <div class="activity-details">
+                    <h4>Priya Patel</h4>
+                    <p>Fee payment of ₹15,000 received</p>
+                </div>
+                <span class="activity-time">5 hours ago</span>
+            </div>
+            <!-- Activity Item 3 -->
+            <div class="activity-item">
+                <div class="activity-icon attendance-icon">
+                    <i class="fa-solid fa-clipboard-user"></i>
+                </div>
+                <div class="activity-details">
+                    <h4>Amit Singh</h4>
+                    <p>Marked absent for 3 consecutive days</p>
+                </div>
+                <span class="activity-time">Yesterday</span>
+            </div>
+        </div>
+    </div>
+
+    <div class="quick-actions glass-card">
+        <div class="card-header">
+            <h2>Quick Actions</h2>
+        </div>
+        <div class="actions-grid">
+            <button class="action-btn">
+                <div class="action-icon" style="background: rgba(99, 102, 241, 0.1); color: var(--erp-primary);">
+                    <i class="fa-solid fa-user-plus"></i>
+                </div>
+                <span>Add Student</span>
+            </button>
+            <button class="action-btn">
+                <div class="action-icon" style="background: rgba(16, 185, 129, 0.1); color: var(--success-color);">
+                    <i class="fa-solid fa-receipt"></i>
+                </div>
+                <span>Record Fee</span>
+            </button>
+            <button class="action-btn">
+                <div class="action-icon" style="background: rgba(245, 158, 11, 0.1); color: var(--warning-color);">
+                    <i class="fa-solid fa-clipboard-check"></i>
+                </div>
+                <span>Mark Attendance</span>
+            </button>
+            <button class="action-btn">
+                <div class="action-icon" style="background: rgba(239, 68, 68, 0.1); color: var(--danger-color);">
+                    <i class="fa-solid fa-bullhorn"></i>
+                </div>
+                <span>Send Notice</span>
+            </button>
+        </div>
+    </div>
+</div>

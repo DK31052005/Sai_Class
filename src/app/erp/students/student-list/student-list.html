@@ -1,0 +1,106 @@
+<div class="page-header">
+    <div class="header-content">
+        <h1>Students Directory</h1>
+        <p class="subtitle">Manage all enrolled students, their grades, and batches.</p>
+    </div>
+    <div class="header-actions">
+        <a routerLink="new" class="btn btn-gradient">
+            <i class="fa-solid fa-user-plus"></i> Add New Student
+        </a>
+    </div>
+</div>
+
+<!-- Filters Bar -->
+<div class="filters-bar glass-card">
+    <div class="search-input">
+        <i class="fa-solid fa-search"></i>
+        <input type="text" placeholder="Search by name, ID, or contact...">
+    </div>
+
+    <div class="filter-group">
+        <select class="filter-select">
+            <option value="">All Grades</option>
+            <option value="9th">9th Grade</option>
+            <option value="10th">10th Grade</option>
+            <option value="11th">11th Grade</option>
+            <option value="12th">12th Grade</option>
+        </select>
+
+        <select class="filter-select">
+            <option value="">Status</option>
+            <option value="Active">Active</option>
+            <option value="Inactive">Inactive</option>
+        </select>
+    </div>
+</div>
+
+<!-- Data Table -->
+<div class="table-container glass-card">
+    <table class="erp-table">
+        <thead>
+            <tr>
+                <th>Student Details</th>
+                <th>Student ID</th>
+                <th>Batch</th>
+                <th>Contact</th>
+                <th>Status</th>
+                <th>Actions</th>
+            </tr>
+        </thead>
+        <tbody>
+            @for (student of students(); track student.id) {
+            <tr class="table-row">
+                <td>
+                    <div class="user-cell">
+                        <img [src]="student.avatarUrl" [alt]="student.name" class="avatar">
+                        <div class="user-info">
+                            <span class="name">{{ student.name }}</span>
+                            <span class="sub-text">Enrolled: {{ student.enrollmentDate | date:'mediumDate' }}</span>
+                        </div>
+                    </div>
+                </td>
+                <td><span class="badge-outline">{{ student.id }}</span></td>
+                <td>
+                    <div class="batch-cell">
+                        <span class="grade-badge">{{ student.grade }}</span>
+                        <span class="batch-name">{{ student.batch }}</span>
+                    </div>
+                </td>
+                <td><span class="contact-text">{{ student.contactNumber }}</span></td>
+                <td>
+                    <span class="status-badge" [class.active]="student.status === 'Active'"
+                        [class.inactive]="student.status === 'Inactive'">
+                        {{ student.status }}
+                    </span>
+                </td>
+                <td>
+                    <div class="action-buttons">
+                        <button class="icon-btn edit-btn" title="Edit Student">
+                            <i class="fa-solid fa-pen"></i>
+                        </button>
+                        <button class="icon-btn delete-btn" title="Delete Student" (click)="deleteStudent(student.id)">
+                            <i class="fa-solid fa-trash"></i>
+                        </button>
+                    </div>
+                </td>
+            </tr>
+            } @empty {
+            <tr>
+                <td colspan="6" class="empty-state">
+                    <i class="fa-solid fa-users-slash"></i>
+                    <p>No students found.</p>
+                </td>
+            </tr>
+            }
+        </tbody>
+    </table>
+
+    <div class="pagination">
+        <span class="page-info">Showing 1 to 4 of 4 results</span>
+        <div class="page-controls">
+            <button class="page-btn disabled"><i class="fa-solid fa-chevron-left"></i></button>
+            <button class="page-btn active">1</button>
+            <button class="page-btn disabled"><i class="fa-solid fa-chevron-right"></i></button>
+        </div>
+    </div>
+</div>
