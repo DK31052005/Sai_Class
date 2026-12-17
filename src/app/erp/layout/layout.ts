@@ -2,7 +2,7 @@ import { Component, computed, inject, signal } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { FormsModule } from '@angular/forms';
 import { Router, RouterLink, RouterLinkActive, RouterOutlet } from '@angular/router';
-import { StudentService } from '../../services/student';
+import { StudentService, createInitialsAvatar } from '../../services/student';
 import { ErpStoreService } from '../../services/erp-store.service';
 
 @Component({
@@ -16,7 +16,8 @@ export class Layout {
   private erpStore = inject(ErpStoreService);
   private router = inject(Router);
 
-  isSidebarOpen = true;
+  isSidebarOpen = typeof window !== 'undefined' ? window.innerWidth > 820 : true;
+  adminAvatar = createInitialsAvatar('Admin User', '#4f46e5');
   globalQuery = signal('');
   showNotifications = signal(false);
 
@@ -42,6 +43,12 @@ export class Layout {
     this.isSidebarOpen = !this.isSidebarOpen;
   }
 
+  closeOnMobile() {
+    if (typeof window !== 'undefined' && window.innerWidth <= 820) {
+      this.isSidebarOpen = false;
+    }
+  }
+
   toggleNotifications() {
     this.showNotifications.update(v => !v);
   }
@@ -53,6 +60,7 @@ export class Layout {
   jumpToRoute(path: string[]) {
     this.globalQuery.set('');
     this.showNotifications.set(false);
+    this.closeOnMobile();
     this.router.navigate(path);
   }
 }

@@ -14,6 +14,20 @@ export interface Student {
 }
 
 const STORAGE_KEY = 'sai_classes_students_v1';
+const AVATAR_PALETTE = ['#1d4ed8', '#059669', '#dc2626', '#4f46e5', '#0f294a', '#d97706'];
+
+export function createInitialsAvatar(name: string, bgHex?: string): string {
+  const parts = name.trim().split(/\s+/).filter(Boolean);
+  const initials =
+    parts.length >= 2
+      ? `${parts[0][0]}${parts[parts.length - 1][0]}`.toUpperCase()
+      : (parts[0]?.slice(0, 2) || 'SC').toUpperCase();
+  const paletteIdx =
+    name.split('').reduce((acc, ch) => acc + ch.charCodeAt(0), 0) % AVATAR_PALETTE.length;
+  const fill = bgHex || AVATAR_PALETTE[paletteIdx];
+  const svg = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 80 80"><rect width="80" height="80" rx="40" fill="${fill}"/><text x="50%" y="53%" dominant-baseline="middle" text-anchor="middle" fill="#ffffff" font-family="Arial,sans-serif" font-size="28" font-weight="700">${initials}</text></svg>`;
+  return `data:image/svg+xml;utf8,${encodeURIComponent(svg)}`;
+}
 
 @Injectable({
   providedIn: 'root'
@@ -30,7 +44,7 @@ export class StudentService {
       board: 'CBSE',
       status: 'Active',
       enrollmentDate: '2026-04-15',
-      avatarUrl: 'https://ui-avatars.com/api/?name=Rahul+Sharma&background=1d4ed8&color=fff'
+      avatarUrl: createInitialsAvatar('Rahul Sharma', '#1d4ed8')
     },
     {
       id: 'STU-002',
@@ -42,7 +56,7 @@ export class StudentService {
       board: 'HSC',
       status: 'Active',
       enrollmentDate: '2026-06-10',
-      avatarUrl: 'https://ui-avatars.com/api/?name=Priya+Patel&background=10b981&color=fff'
+      avatarUrl: createInitialsAvatar('Priya Patel', '#059669')
     },
     {
       id: 'STU-003',
@@ -54,7 +68,7 @@ export class StudentService {
       board: 'HSC',
       status: 'Inactive',
       enrollmentDate: '2026-01-20',
-      avatarUrl: 'https://ui-avatars.com/api/?name=Amit+Singh&background=ef4444&color=fff'
+      avatarUrl: createInitialsAvatar('Amit Singh', '#dc2626')
     },
     {
       id: 'STU-004',
@@ -66,7 +80,7 @@ export class StudentService {
       board: 'ICSE',
       status: 'Active',
       enrollmentDate: '2026-02-01',
-      avatarUrl: 'https://ui-avatars.com/api/?name=Neha+Gupta&background=4f46e5&color=fff'
+      avatarUrl: createInitialsAvatar('Neha Gupta', '#4f46e5')
     },
     {
       id: 'STU-005',
@@ -78,7 +92,7 @@ export class StudentService {
       board: 'SSC',
       status: 'Active',
       enrollmentDate: '2026-05-08',
-      avatarUrl: 'https://ui-avatars.com/api/?name=Aarav+Kulkarni&background=0f294a&color=fff'
+      avatarUrl: createInitialsAvatar('Aarav Kulkarni', '#0f294a')
     },
     {
       id: 'STU-006',
@@ -90,7 +104,7 @@ export class StudentService {
       board: 'CBSE',
       status: 'Active',
       enrollmentDate: '2026-06-22',
-      avatarUrl: 'https://ui-avatars.com/api/?name=Diya+Deshmukh&background=d97706&color=fff'
+      avatarUrl: createInitialsAvatar('Diya Deshmukh', '#d97706')
     }
   ];
 
@@ -102,7 +116,13 @@ export class StudentService {
       if (saved) {
         const parsed = JSON.parse(saved);
         if (Array.isArray(parsed) && parsed.length > 0) {
-          return parsed;
+          return parsed.map((item: Student) => ({
+            ...item,
+            avatarUrl:
+              !item.avatarUrl || item.avatarUrl.startsWith('https://ui-avatars.com')
+                ? createInitialsAvatar(item.name)
+                : item.avatarUrl
+          }));
         }
       }
     } catch {
@@ -144,7 +164,7 @@ export class StudentService {
     const newStudent: Student = {
       ...student,
       id: newId,
-      avatarUrl: `https://ui-avatars.com/api/?name=${encodeURIComponent(student.name)}&background=1d4ed8&color=fff`
+      avatarUrl: createInitialsAvatar(student.name)
     };
     const updated = [newStudent, ...current];
     this.students.set(updated);
@@ -161,7 +181,7 @@ export class StudentService {
         ...changes,
         avatarUrl:
           changes.name && changes.name !== s.name
-            ? `https://ui-avatars.com/api/?name=${encodeURIComponent(nextName)}&background=1d4ed8&color=fff`
+            ? createInitialsAvatar(nextName)
             : s.avatarUrl
       };
     });

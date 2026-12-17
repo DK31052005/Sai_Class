@@ -45,8 +45,8 @@
 }
 
 .navbar {
-  background: rgba(15, 41, 74, 0.96);
-  backdrop-filter: blur(12px);
+  position: relative;
+  background: #0f294a;
   color: var(--text-light);
   padding: 12px 0;
 }
@@ -172,13 +172,14 @@
     top: 100%;
     left: 0;
     width: 100%;
-    background: var(--navy-900);
-    border-top: 1px solid rgba(255, 255, 255, 0.1);
+    background-color: #0f294a;
+    border-top: 1px solid rgba(255, 255, 255, 0.14);
     flex-direction: column;
     align-items: stretch;
     padding: 16px 24px 24px;
     gap: 12px;
-    box-shadow: 0 18px 30px rgba(0, 0, 0, 0.2);
+    box-shadow: 0 18px 30px rgba(0, 0, 0, 0.35);
+    z-index: 1200;
     opacity: 0;
     pointer-events: none;
     transform: translateY(-8px);

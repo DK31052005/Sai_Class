@@ -215,7 +215,7 @@ img {
 .page-header {
   position: relative;
   background: linear-gradient(135deg, rgba(8, 20, 38, 0.92), rgba(29, 78, 216, 0.86)),
-    url('https://images.unsplash.com/photo-1523050854058-8df90110c9f1?ixlib=rb-4.0.3&auto=format&fit=crop&w=1600&q=80');
+    url('https://images.unsplash.com/photo-1522202176988-66273c2fd55f?ixlib=rb-4.0.3&auto=format&fit=crop&w=1600&q=80');
   background-size: cover;
   background-position: center;
   color: #ffffff;
@@ -504,6 +504,13 @@ img {
 .topper-class { color: var(--text-gray); font-size: 0.84rem; margin: 3px 0 8px; }
 .percentage { display: inline-block; background: var(--gradient-primary); color: #fff; font-weight: 700; padding: 4px 14px; border-radius: 999px; }
 .subject-honor { display: block; margin-top: 6px; color: #047857; font-weight: 600; }
+
+/* ERP Header Popovers */
+.search-dropdown, .notif-popover { position: absolute; top: calc(100% + 8px); right: 0; width: 295px; background: #fff; border: 1px solid var(--border-color); border-radius: 14px; box-shadow: var(--box-shadow-lg); padding: 10px; z-index: 200; }
+.drop-item, .notif-item { width: 100%; text-align: left; background: none; border: none; padding: 8px; border-radius: 9px; display: flex; align-items: center; gap: 8px; cursor: pointer; font-family: inherit; font-size: 0.84rem; }
+.notif-item { flex-direction: column; align-items: flex-start; gap: 2px; }
+.notif-item.unread { background: #eff6ff; }
+.drop-item:hover, .notif-item:hover { background: var(--bg-primary); }
 
 @media (max-width: 768px) {
   .section-padding {

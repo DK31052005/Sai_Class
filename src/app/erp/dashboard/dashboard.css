@@ -278,3 +278,15 @@
     grid-template-columns: 1fr;
   }
 }
+
+@media (max-width: 560px) {
+  .header-actions {
+    width: 100%;
+    flex-wrap: wrap;
+  }
+
+  .inquiry-row {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+}

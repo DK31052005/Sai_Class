@@ -1,35 +1,42 @@
 <div class="erp-container" [class.sidebar-closed]="!isSidebarOpen">
+  @if (isSidebarOpen) {
+    <div class="mobile-backdrop" (click)="closeOnMobile()"></div>
+  }
+
   <aside class="sidebar">
     <div class="sidebar-header">
-      <a routerLink="/erp/dashboard" class="brand">
+      <a routerLink="/erp/dashboard" class="brand" (click)="closeOnMobile()">
         <i class="fa-solid fa-graduation-cap"></i>
         <span>Sai ERP</span>
       </a>
+      <button type="button" class="mobile-close" (click)="closeOnMobile()" aria-label="Close sidebar">
+        <i class="fa-solid fa-xmark"></i>
+      </button>
     </div>
 
     <nav class="sidebar-nav" aria-label="ERP modules">
-      <a routerLink="/erp/dashboard" routerLinkActive="active" class="nav-item">
+      <a routerLink="/erp/dashboard" routerLinkActive="active" class="nav-item" (click)="closeOnMobile()">
         <i class="fa-solid fa-chart-pie"></i><span>Dashboard</span>
       </a>
-      <a routerLink="/erp/students" routerLinkActive="active" class="nav-item">
+      <a routerLink="/erp/students" routerLinkActive="active" class="nav-item" (click)="closeOnMobile()">
         <i class="fa-solid fa-users"></i><span>Students</span>
       </a>
-      <a routerLink="/erp/teachers" routerLinkActive="active" class="nav-item">
+      <a routerLink="/erp/teachers" routerLinkActive="active" class="nav-item" (click)="closeOnMobile()">
         <i class="fa-solid fa-chalkboard-user"></i><span>Faculty</span>
       </a>
-      <a routerLink="/erp/batches" routerLinkActive="active" class="nav-item">
+      <a routerLink="/erp/batches" routerLinkActive="active" class="nav-item" (click)="closeOnMobile()">
         <i class="fa-solid fa-layer-group"></i><span>Batches</span>
       </a>
-      <a routerLink="/erp/attendance" routerLinkActive="active" class="nav-item">
+      <a routerLink="/erp/attendance" routerLinkActive="active" class="nav-item" (click)="closeOnMobile()">
         <i class="fa-solid fa-calendar-check"></i><span>Attendance</span>
       </a>
-      <a routerLink="/erp/fees" routerLinkActive="active" class="nav-item">
+      <a routerLink="/erp/fees" routerLinkActive="active" class="nav-item" (click)="closeOnMobile()">
         <i class="fa-solid fa-indian-rupee-sign"></i><span>Fees</span>
       </a>
     </nav>
 
     <div class="sidebar-footer">
-      <a routerLink="/" class="nav-item logout-btn">
+      <a routerLink="/" class="nav-item logout-btn" (click)="closeOnMobile()">
         <i class="fa-solid fa-arrow-right-from-bracket"></i>
         <span>Public Website</span>
       </a>
@@ -103,7 +110,7 @@
         </div>
 
         <div class="user-profile">
-          <img src="https://ui-avatars.com/api/?name=Admin+User&background=4f46e5&color=fff" alt="Admin Profile">
+          <img [src]="adminAvatar" alt="Admin Profile">
           <div class="user-info">
             <span class="user-name">Admin User</span>
             <span class="user-role">Karvenagar Center</span>
