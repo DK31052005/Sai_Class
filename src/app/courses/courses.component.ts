@@ -1,35 +1,100 @@
-import { Component, inject } from '@angular/core';
+import { Component, computed, inject, signal } from '@angular/core';
 import { CommonModule } from '@angular/common';
+import { FormsModule } from '@angular/forms';
+import { AcademyDataService, CourseItem } from '../services/academy-data.service';
 import { EnrollmentService } from '../shared/enrollment.service';
 
 @Component({
-    selector: 'app-courses',
-    standalone: true,
-    imports: [CommonModule],
-    templateUrl: './courses.component.html',
-    styleUrls: ['./courses.component.css']
+  selector: 'app-courses',
+  standalone: true,
+  imports: [CommonModule, FormsModule],
+  templateUrl: './courses.component.html',
+  styleUrls: ['./courses.component.css']
 })
 export class CoursesComponent {
-    enrollmentService = inject(EnrollmentService);
+  private data = inject(AcademyDataService);
+  private enrollmentService = inject(EnrollmentService);
 
-    openEnrollment() {
-        this.enrollmentService.open();
+  readonly categories: Array<'All' | CourseItem['category']> = ['All', 'Foundation', 'Boards', 'Science'];
+  readonly allCourses = this.data.courses;
+  readonly feeStructure = this.data.feeStructure;
+
+  selectedCategory = signal<'All' | CourseItem['category']>('All');
+  searchTerm = signal('');
+  activeSyllabusCourse = signal<CourseItem | null>(null);
+
+  // Interactive Fee & Scholarship Calculator Signals
+  calcStandardId = signal('std-10');
+  billingCycle = signal<'yearly' | 'monthly'>('yearly');
+  hasSibling = signal(false);
+  meritDiscountPct = signal(0);
+
+  filteredCourses = computed(() => {
+    const cat = this.selectedCategory();
+    const term = this.searchTerm().trim().toLowerCase();
+    return this.allCourses.filter(course => {
+      const matchesCat = cat === 'All' || course.category === cat;
+      const matchesTerm =
+        !term ||
+        course.title.toLowerCase().includes(term) ||
+        course.classLabel.toLowerCase().includes(term) ||
+        course.description.toLowerCase().includes(term) ||
+        course.boards.some(b => b.toLowerCase().includes(term));
+      return matchesCat && matchesTerm;
+    });
+  });
+
+  selectedFeePlan = computed(
+    () => this.feeStructure.find(f => f.id === this.calcStandardId()) ?? this.feeStructure[5]
+  );
+
+  feeSummary = computed(() => {
+    const plan = this.selectedFeePlan();
+    const cycle = this.billingCycle();
+    const baseTotal = cycle === 'yearly' ? plan.yearly : plan.monthly * 12;
+    const siblingPct = this.hasSibling() ? 10 : 0;
+    const combinedPct = Math.min(25, siblingPct + this.meritDiscountPct());
+    const payableYearly = Math.round(baseTotal * (1 - combinedPct / 100));
+    const totalSaved = plan.monthly * 12 - payableYearly;
+    const perMonthEquivalent = Math.round(payableYearly / 12);
+
+    return {
+      baseTotal,
+      combinedPct,
+      payableYearly,
+      monthlyRate: Math.round(plan.monthly * (1 - combinedPct / 100)),
+      perMonthEquivalent,
+      totalSaved: Math.max(0, totalSaved)
+    };
+  });
+
+  openEnrollment(course?: CourseItem) {
+    if (course) {
+      this.enrollmentService.open({
+        standard: course.standardValue,
+        course: `${course.title} (${course.classLabel})`,
+        notes: `Schedule interest: ${course.schedule}`
+      });
+    } else {
+      this.enrollmentService.open();
     }
-    courses = [
-        { title: 'Mathematics', class: 'Class 9-10', description: 'Comprehensive coverage of Algebra, Geometry, and Arithmetic with focus on board exams.', image: 'https://images.unsplash.com/photo-1635372722656-389f87a941b7?ixlib=rb-4.0.3&auto=format&fit=crop&w=600&q=80', duration: '1 Year' },
-        { title: 'Science', class: 'Class 9-10', description: 'In-depth understanding of Physics, Chemistry, and Biology through practical examples.', image: 'https://images.unsplash.com/photo-1532094349884-543bc11b234d?ixlib=rb-4.0.3&auto=format&fit=crop&w=600&q=80', duration: '1 Year' },
-        { title: 'English', class: 'Class 6-12', description: 'Enhance your grammar, vocabulary, and writing skills for academic success.', image: 'https://images.unsplash.com/photo-1456513080510-7bf3a84b82f8?ixlib=rb-4.0.3&auto=format&fit=crop&w=600&q=80', duration: '6 Months' },
-        { title: 'Mathematics', class: 'Class 11-12', description: 'Advanced Calculus, Probability, and Statistics for engineering entrance prep.', image: 'https://images.unsplash.com/photo-1509228468518-180dd4864904?ixlib=rb-4.0.3&auto=format&fit=crop&w=600&q=80', duration: '1 Year' },
-        { title: 'Physics', class: 'Class 11-12', description: 'Master the laws of motion, electricity, and magnetism with expert guidance.', image: 'https://images.unsplash.com/photo-1636466497217-26a8cbeaf0aa?ixlib=rb-4.0.3&auto=format&fit=crop&w=600&q=80', duration: '1 Year' },
-        { title: 'Chemistry', class: 'Class 11-12', description: 'Organic, Inorganic, and Physical Chemistry concepts simplified.', image: 'https://images.unsplash.com/photo-1532187863486-abf9dbad1b69?ixlib=rb-4.0.3&auto=format&fit=crop&w=600&q=80', duration: '1 Year' }
-    ];
+  }
 
-    feeStructure = [
-        { standard: '5th Standard', subjects: 'All Subjects', monthly: '₹800', yearly: '₹8,000' },
-        { standard: '6th Standard', subjects: 'All Subjects', monthly: '₹900', yearly: '₹9,000' },
-        { standard: '7th Standard', subjects: 'All Subjects', monthly: '₹1,000', yearly: '₹10,000' },
-        { standard: '8th Standard', subjects: 'All Subjects', monthly: '₹1,200', yearly: '₹12,000' },
-        { standard: '9th Standard', subjects: 'Maths, Science, English', monthly: '₹1,500', yearly: '₹15,000' },
-        { standard: '10th Standard', subjects: 'Maths, Science, English', monthly: '₹1,800', yearly: '₹18,000' }
-    ];
+  bookFromCalculator() {
+    const plan = this.selectedFeePlan();
+    const summary = this.feeSummary();
+    this.enrollmentService.open({
+      standard: plan.standardValue,
+      course: plan.standard,
+      notes: `${this.billingCycle() === 'yearly' ? 'Annual Plan' : 'Monthly Plan'} (~₹${summary.payableYearly.toLocaleString('en-IN')}/yr, ${summary.combinedPct}% concession)`
+    });
+  }
+
+  openSyllabus(course: CourseItem) {
+    this.activeSyllabusCourse.set(course);
+  }
+
+  closeSyllabus() {
+    this.activeSyllabusCourse.set(null);
+  }
 }

@@ -1,183 +1,39 @@
-/* Existing Styles */
-.page-header {
-    background: linear-gradient(rgba(0, 86, 179, 0.9), rgba(0, 30, 60, 0.9)), url('https://images.unsplash.com/photo-1503676260728-1c00da094a0b?ixlib=rb-4.0.3&auto=format&fit=crop&w=1920&q=80');
-    background-size: cover;
-    background-position: center;
-    color: white;
-    padding: 100px 0 60px;
-    text-align: center;
-}
+.catalog-controls { display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 14px; margin-bottom: 26px; }
+.filter-pills { display: flex; flex-wrap: wrap; gap: 8px; }
+.pill-btn { padding: 8px 16px; border-radius: 999px; border: 1.5px solid var(--border-color); background: #fff; color: var(--text-gray); font-family: inherit; font-weight: 600; font-size: 0.88rem; cursor: pointer; }
+.pill-btn.active { background: var(--gradient-primary); color: #fff; border-color: transparent; }
 
-.page-header h1 {
-    font-size: 3rem;
-    margin-bottom: 15px;
-}
+.search-box { display: flex; align-items: center; gap: 10px; background: #fff; border: 1.5px solid var(--border-color); border-radius: 10px; padding: 9px 13px; min-width: 250px; flex: 1; max-width: 360px; }
+.search-box input { border: none; outline: none; width: 100%; font-family: inherit; }
+.courses-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(300px, 1fr)); gap: 20px; }
+.batch-cap { position: absolute; bottom: 10px; right: 10px; background: rgba(8, 20, 38, 0.85); color: #fff; padding: 4px 10px; border-radius: 999px; font-size: 0.74rem; font-weight: 600; }
+.meta { display: flex; justify-content: space-between; align-items: center; margin-bottom: 8px; }
+.duration { font-size: 0.82rem; color: var(--text-gray); }
+.board-tags { display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 10px; }
+.board-chip { background: #f1f5f9; color: var(--navy-900); font-size: 0.74rem; font-weight: 600; padding: 3px 9px; border-radius: 6px; }
+.schedule-line { font-size: 0.82rem !important; color: var(--primary-color) !important; font-weight: 600; flex: 0 !important; }
+.card-actions { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+.empty-courses { text-align: center; padding: 44px 20px; }
+.empty-courses i { font-size: 2.2rem; color: var(--primary-color); margin-bottom: 10px; }
+.fees-section { background: #fff; }
 
-.page-header p {
-    font-size: 1.1rem;
-    opacity: 0.9;
-    max-width: 600px;
-    margin: 0 auto;
-}
+.calculator-card { display: grid; grid-template-columns: 1.3fr 0.95fr; gap: 22px; margin-bottom: 26px; background: #f8fafc; }
+.calc-inputs h3 { color: var(--navy-900); margin-bottom: 14px; display: flex; align-items: center; gap: 8px; }
+.calc-grid { display: grid; gap: 12px; }
+.calc-field label { display: block; font-size: 0.83rem; font-weight: 600; margin-bottom: 4px; }
+.calc-field select { width: 100%; padding: 9px 11px; border-radius: 10px; border: 1.5px solid var(--border-color); background: #fff; font-family: inherit; }
+.toggle-group { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+.toggle-group button { padding: 9px; border-radius: 10px; border: 1.5px solid var(--border-color); background: #fff; font-family: inherit; font-weight: 600; cursor: pointer; }
+.toggle-group button.active { background: var(--navy-900); color: #fff; border-color: var(--navy-900); }
+.sibling-check { display: flex; align-items: center; gap: 8px; font-size: 0.88rem; font-weight: 500; cursor: pointer; }
 
-.courses-grid {
-    display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
-    gap: 30px;
-}
+.calc-result { background: var(--gradient-navy); color: #fff; border-radius: 16px; padding: 22px; display: flex; flex-direction: column; justify-content: center; }
+.result-label { font-size: 0.82rem; color: #cbd5e1; }
+.price-big { font-family: var(--font-heading); font-size: 2.1rem; font-weight: 800; color: var(--secondary-color); margin: 4px 0; }
+.price-big small { font-size: 0.88rem; color: #e2e8f0; }
+.equiv-note { font-size: 0.85rem; color: #e2e8f0; margin-bottom: 12px; }
+.savings-pill { background: rgba(16, 185, 129, 0.2); border: 1px solid rgba(52, 211, 153, 0.45); color: #a7f3d0; padding: 8px 10px; border-radius: 10px; font-size: 0.82rem; font-weight: 600; margin-bottom: 14px; }
+.reserve-btn { width: 100%; }
+.btn-table-select { padding: 6px 12px; border-radius: 8px; border: 1px solid var(--primary-color); background: var(--accent-color); color: var(--primary-color); font-weight: 600; cursor: pointer; }
 
-.course-card {
-    background: white;
-    border-radius: 10px;
-    overflow: hidden;
-    box-shadow: 0 5px 15px rgba(0, 0, 0, 0.05);
-    transition: all 0.3s;
-    border: 1px solid #eee;
-    display: flex;
-    flex-direction: column;
-}
-
-.course-card:hover {
-    transform: translateY(-5px);
-    box-shadow: 0 15px 30px rgba(0, 0, 0, 0.1);
-}
-
-.course-img {
-    height: 200px;
-    overflow: hidden;
-}
-
-.course-img img {
-    width: 100%;
-    height: 100%;
-    object-fit: cover;
-    transition: transform 0.5s;
-}
-
-.course-card:hover .course-img img {
-    transform: scale(1.1);
-}
-
-.course-content {
-    padding: 25px;
-    flex: 1;
-    display: flex;
-    flex-direction: column;
-}
-
-.meta {
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
-    margin-bottom: 15px;
-}
-
-.badge {
-    background-color: var(--accent-color);
-    color: var(--primary-color);
-    padding: 5px 10px;
-    border-radius: 5px;
-    font-size: 0.8rem;
-    font-weight: 600;
-}
-
-.duration {
-    font-size: 0.85rem;
-    color: var(--text-gray);
-}
-
-.course-card h3 {
-    margin-bottom: 10px;
-    font-size: 1.3rem;
-    color: var(--text-dark);
-}
-
-.course-card p {
-    color: var(--text-gray);
-    margin-bottom: 20px;
-    font-size: 0.95rem;
-    flex: 1;
-}
-
-.btn-outline {
-    border: 2px solid var(--primary-color);
-    background: transparent;
-    color: var(--primary-color);
-    width: 100%;
-    padding: 10px;
-    font-weight: 600;
-    transition: all 0.3s;
-}
-
-.btn-outline:hover {
-    background-color: var(--primary-color);
-    color: white;
-}
-
-/* Fee Structure */
-.fees-section {
-    background-color: #f8fbff;
-}
-
-.fees-container {
-    overflow-x: auto;
-    background: white;
-    border-radius: 10px;
-    box-shadow: 0 5px 20px rgba(0, 0, 0, 0.05);
-    padding: 20px;
-}
-
-.fees-table {
-    width: 100%;
-    border-collapse: collapse;
-    min-width: 600px;
-}
-
-.fees-table th,
-.fees-table td {
-    padding: 15px 20px;
-    text-align: left;
-    border-bottom: 1px solid #eee;
-}
-
-.fees-table th {
-    background-color: var(--primary-color);
-    color: white;
-    font-weight: 600;
-    text-transform: uppercase;
-    font-size: 0.9rem;
-    letter-spacing: 0.5px;
-}
-
-.fees-table tr:last-child td {
-    border-bottom: none;
-}
-
-.fees-table tr:hover {
-    background-color: #f9f9f9;
-}
-
-.std-cell {
-    font-weight: 600;
-    color: var(--primary-color);
-}
-
-.price-cell {
-    font-family: monospace;
-    font-size: 1.1rem;
-    color: var(--text-dark);
-}
-
-.fees-table .highlight {
-    color: #28a745;
-    font-weight: 700;
-}
-
-@media (max-width: 768px) {
-
-    .fees-table th,
-    .fees-table td {
-        padding: 12px 15px;
-        font-size: 0.9rem;
-    }
-}
+@media (max-width: 900px) { .calculator-card { grid-template-columns: 1fr; } }

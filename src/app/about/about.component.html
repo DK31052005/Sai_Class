@@ -1,55 +1,134 @@
 <div class="page-header">
-    <div class="container">
-        <h1>About Us</h1>
-        <p>Building a strong foundation for future generations through quality education.</p>
-    </div>
+  <div class="container">
+    <span class="eyebrow"><i class="fa-solid fa-landmark"></i> Since 2012 • Karvenagar, Pune</span>
+    <h1>About Sai Classes</h1>
+    <p>Building strong conceptual foundations and confident exam performers through personal mentorship.</p>
+  </div>
 </div>
 
+<!-- Story & Stats -->
 <section class="section-padding">
-    <div class="container">
-        <div class="about-content">
-            <div class="about-text">
-                <h4 class="sub-heading">Who We Are</h4>
-                <h2 class="section-title" style="text-align: left;">Dedicated to Student Success</h2>
-                <p>Sai_Class was founded with a vision to provide accessible, high-quality tuition to students who
-                    aspire to excel. We understand that every student learns differently, which is why we adopt a
-                    personalized approach to teaching.</p>
-                <p>Our experienced faculty members are not just teachers but mentors who guide students through their
-                    academic challenges, helping them build confidence and achieve their goals.</p>
-                <div class="stats">
-                    <div class="stat-item">
-                        <h3>500+</h3>
-                        <p>Students</p>
-                    </div>
+  <div class="container">
+    <div class="about-content">
+      <div class="about-text">
+        <span class="sub-heading">Who We Are</span>
+        <h2 class="section-title left-align">Dedicated to Every Student’s Breakthrough</h2>
+        <p>
+          Located at Kakde Plaza in Karvenagar, Pune, Sai Classes was founded with a clear conviction: great coaching
+          never treats students like roll numbers in a 100-seat hall.
+        </p>
+        <p>
+          By keeping every batch capped at 15–20 students, our senior faculty mentor learners individually — identifying
+          weak chapters early, strengthening presentation habits, and keeping parents informed every step of the way.
+        </p>
 
-                    <div class="stat-item">
-                        <h3>98%</h3>
-                        <p>Success Rate</p>
-                    </div>
-                </div>
-            </div>
-            <div class="about-image">
-                <img src="https://images.unsplash.com/photo-1522202176988-66273c2fd55f?ixlib=rb-4.0.3&auto=format&fit=crop&w=1000&q=80"
-                    alt="About Sai_Class" width="600" height="400">
-            </div>
+        <div class="stats">
+          <div class="stat-item glass-card">
+            <h3>500+</h3>
+            <p>Alumni Mentored</p>
+          </div>
+          <div class="stat-item glass-card">
+            <h3>98.5%</h3>
+            <p>Highest Board Score</p>
+          </div>
+          <div class="stat-item glass-card">
+            <h3>14+ Yrs</h3>
+            <p>Academic Legacy</p>
+          </div>
         </div>
+      </div>
+
+      <div class="about-image">
+        <img
+          src="https://images.unsplash.com/photo-1522202176988-66273c2fd55f?ixlib=rb-4.0.3&auto=format&fit=crop&w=1000&q=80"
+          alt="Students learning at Sai Classes" width="600" height="400">
+      </div>
     </div>
+  </div>
 </section>
 
-
-
-
-<!-- Vision -->
-<section class="section-padding bg-accent">
-    <div class="container">
-        <div class="vision-grid">
-
-            <div class="mv-card">
-                <div class="icon-box"><i class="fas fa-eye"></i></div>
-                <h3>Our Vision</h3>
-                <p>To be the leading tuition center recognized for academic excellence, innovation in teaching, and
-                    holistic student development.</p>
-            </div>
-        </div>
+<!-- Restored Faculty Showcase -->
+<section class="section-padding faculty-section">
+  <div class="container">
+    <div class="section-header-center">
+      <span class="sub-heading">Mentors &amp; Educators</span>
+      <h2 class="section-title">Meet Our Core Faculty</h2>
+      <p class="section-subtitle">Experienced subject specialists committed to clarity, patience, and board mastery.</p>
     </div>
+
+    <div class="subject-filters">
+      @for (subj of subjects; track subj) {
+        <button type="button" class="filter-chip" [class.active]="selectedSubject() === subj"
+          (click)="selectedSubject.set(subj)">
+          {{ subj }}
+        </button>
+      }
+    </div>
+
+    <div class="faculty-grid">
+      @for (member of filteredFaculty(); track member.id) {
+        <div class="faculty-card glass-card">
+          <div class="teacher-img">
+            <img [src]="member.image" [alt]="member.name">
+            <span class="exp-badge">{{ member.experienceYears }}+ Yrs Exp</span>
+          </div>
+          <div class="teacher-info">
+            <span class="subject">{{ member.subject }}</span>
+            <h3>{{ member.name }}</h3>
+            <span class="qualification">{{ member.qualification }}</span>
+            <p class="specialization">{{ member.specialization }}</p>
+          </div>
+        </div>
+      }
+    </div>
+  </div>
+</section>
+
+<!-- 3-Step Methodology -->
+<section class="section-padding">
+  <div class="container">
+    <div class="section-header-center">
+      <span class="sub-heading">Teaching System</span>
+      <h2 class="section-title">Our 3-Step Learning Loop</h2>
+    </div>
+    <div class="pillars-grid">
+      @for (item of pillars; track item.step) {
+        <div class="pillar-card glass-card">
+          <span class="step-num">{{ item.step }}</span>
+          <h3>{{ item.title }}</h3>
+          <p>{{ item.description }}</p>
+        </div>
+      }
+    </div>
+  </div>
+</section>
+
+<!-- Mission & Vision (Fixed Grid & Accent Token) -->
+<section class="section-padding bg-accent">
+  <div class="container">
+    <div class="mission-vision-grid">
+      <div class="mv-card glass-card">
+        <div class="icon-box"><i class="fas fa-bullseye"></i></div>
+        <h3>Our Mission</h3>
+        <p>
+          To provide structured, high-attention academic coaching where every learner gains deep conceptual mastery and
+          measurable confidence before board and entrance exams.
+        </p>
+      </div>
+      <div class="mv-card glass-card">
+        <div class="icon-box"><i class="fas fa-eye"></i></div>
+        <h3>Our Vision</h3>
+        <p>
+          To be Pune’s most trusted neighborhood coaching center recognized for ethical mentorship, transparent parent
+          communication, and consistent student breakthroughs.
+        </p>
+      </div>
+    </div>
+
+    <div class="about-cta">
+      <button type="button" class="btn btn-primary" (click)="bookDemo()">
+        <i class="fa-solid fa-calendar-check"></i> Schedule a Free Trial Class
+      </button>
+    </div>
+  </div>
 </section>

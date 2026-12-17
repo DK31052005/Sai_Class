@@ -1,94 +1,141 @@
 <div class="page-header">
-    <div class="container">
-        <h1>Contact Us</h1>
-        <p>We'd love to hear from you. Reach out to us for any queries or to book a demo class.</p>
-    </div>
+  <div class="container">
+    <span class="eyebrow"><i class="fa-solid fa-location-dot"></i> Karvenagar, Pune 411052</span>
+    <h1>Contact &amp; Visit Sai Classes</h1>
+    <p>Have questions about batches, board syllabi, or free trial sessions? Reach us directly or visit Kakde Plaza.</p>
+  </div>
 </div>
 
 <section class="section-padding">
-    <div class="container">
-        <div class="contact-grid">
-            <!-- Contact Info -->
-            <div class="contact-info">
-                <h4 class="sub-heading">Get in Touch</h4>
-                <h2 class="section-title" style="text-align: left;">Let's Discuss Your Future</h2>
-                <p>Have questions about our courses, fees, or batch timings? Feel free to visit us or drop a message.
-                </p>
+  <div class="container">
+    <div class="contact-grid">
+      <!-- Contact Info -->
+      <div class="contact-info">
+        <span class="sub-heading">Get in Touch</span>
+        <h2 class="section-title left-align">Let’s Plan Your Academic Year</h2>
+        <p class="lead">
+          Walk in between 9:00 AM and 8:00 PM for a free counseling session or call us directly for current batch
+          availability.
+        </p>
 
-                <div class="info-item">
-                    <div class="icon-box"><i class="fas fa-map-marker-alt"></i></div>
-                    <div>
-                        <h3>Visit Us</h3>
-                        <p>Sai Classes <br>
-                            Shop No. 237 second floor <br>
-                            Kakde Plaza Karvenagar<br>
-                            Pune 411052<br></p>
-                    </div>
-                </div>
-
-                <div class="info-item">
-                    <div class="icon-box"><i class="fas fa-phone"></i></div>
-                    <div>
-                        <h3>Call Us</h3>
-                        <p>+91 9850023955</p>
-                        <p>+91 9657352518</p>
-                    </div>
-                </div>
-
-                <div class="info-item">
-                    <div class="icon-box"><i class="fas fa-envelope"></i></div>
-                    <div>
-                        <h3>Email Us</h3>
-                        <p>saiclasses.kokate@gmail.com</p>
-                        <p>admissions@saiclass.com</p>
-                    </div>
-                </div>
-
-                <div class="social-links">
-                    <a href="https://chatgpt.com/"><i class="fab fa-facebook-f"></i></a>
-                    
-                </div>
-            </div>
-
-            <!-- Contact Form -->
-            <div class="contact-form-wrapper">
-                <form (ngSubmit)="onSubmit()" #contactForm="ngForm">
-                    <div class="form-group">
-                        <label for="name">Your Name</label>
-                        <input type="text" id="name" name="name" [(ngModel)]="formData.name" required
-                            placeholder="John Doe">
-                    </div>
-
-                    <div class="form-group">
-                        <label for="email">Email Address</label>
-                        <input type="email" id="email" name="email" [(ngModel)]="formData.email" required
-                            placeholder="john@example.com">
-                    </div>
-
-                    <div class="form-group">
-                        <label for="subject">Subject</label>
-                        <input type="text" id="subject" name="subject" [(ngModel)]="formData.subject" required
-                            placeholder="Inquiry about Class 10 Math">
-                    </div>
-
-                    <div class="form-group">
-                        <label for="message">Message</label>
-                        <textarea id="message" name="message" [(ngModel)]="formData.message" rows="5" required
-                            placeholder="How can we help you?"></textarea>
-                    </div>
-
-                    <button type="submit" class="btn btn-primary" [disabled]="!contactForm.form.valid">Send
-                        Message</button>
-                </form>
-            </div>
+        <div class="info-item glass-card">
+          <div class="icon-box"><i class="fas fa-map-marker-alt"></i></div>
+          <div>
+            <h3>Visit Us</h3>
+            <p>
+              Sai Classes, Shop No. 237, 2nd Floor<br>
+              Kakde Plaza, Karvenagar, Pune 411052
+            </p>
+            <a href="https://g.co/kgs/SE4ZpZL" target="_blank" rel="noopener noreferrer" class="map-link">
+              Open in Google Maps <i class="fa-solid fa-arrow-up-right-from-square"></i>
+            </a>
+          </div>
         </div>
+
+        <div class="info-item glass-card">
+          <div class="icon-box"><i class="fas fa-phone"></i></div>
+          <div>
+            <h3>Call / WhatsApp</h3>
+            <p><a href="tel:+919850023955">+91 98500 23955</a></p>
+            <p><a href="tel:+919657352518">+91 96573 52518</a></p>
+          </div>
+        </div>
+
+        <div class="info-item glass-card">
+          <div class="icon-box"><i class="fas fa-envelope"></i></div>
+          <div>
+            <h3>Email Us</h3>
+            <p><a href="mailto:saiclasses.kokate@gmail.com">saiclasses.kokate&#64;gmail.com</a></p>
+            <p><a href="mailto:admissions@saiclass.com">admissions&#64;saiclass.com</a></p>
+          </div>
+        </div>
+
+        <div class="quick-connect">
+          <a href="https://wa.me/919850023955?text=Hello%20Sai%20Classes!%20I%20would%20like%20to%20enquire%20about%20admissions."
+            target="_blank" rel="noopener noreferrer" class="btn btn-primary">
+            <i class="fab fa-whatsapp"></i> Chat on WhatsApp
+          </a>
+          <a href="tel:+919850023955" class="btn btn-outline">
+            <i class="fas fa-phone"></i> Call Office
+          </a>
+        </div>
+      </div>
+
+      <!-- Contact Form -->
+      <div class="contact-form-wrapper glass-card">
+        <h3>Send an Admission / Course Inquiry</h3>
+        <p class="form-sub">All inquiries appear immediately for our academic counselors.</p>
+
+        @if (submittedSuccess()) {
+          <div class="inline-success" role="status">
+            <i class="fa-solid fa-circle-check"></i>
+            <div>
+              <strong>Thank you, {{ lastInquiryName() }}!</strong>
+              <p>We received your inquiry and will reach out shortly. You can send another message below if needed.</p>
+            </div>
+          </div>
+        }
+
+        <form (ngSubmit)="onSubmit(contactForm)" #contactForm="ngForm">
+          <div class="form-row">
+            <div class="form-group">
+              <label for="name">Student / Parent Name *</label>
+              <input type="text" id="name" name="name" [(ngModel)]="formData.name" required minlength="2"
+                placeholder="e.g. Rohan Deshmukh">
+            </div>
+            <div class="form-group">
+              <label for="phone">Phone Number *</label>
+              <input type="tel" id="phone" name="phone" [(ngModel)]="formData.phone" required
+                pattern="^[+0-9\\s-]{10,15}$" placeholder="+91 98500 23955">
+            </div>
+          </div>
+
+          <div class="form-row">
+            <div class="form-group">
+              <label for="email">Email Address *</label>
+              <input type="email" id="email" name="email" [(ngModel)]="formData.email" required email
+                placeholder="parent@example.com">
+            </div>
+            <div class="form-group">
+              <label for="standard">Standard / Stream</label>
+              <select id="standard" name="standard" [(ngModel)]="formData.standard">
+                <option value="5">Class 5</option>
+                <option value="6">Class 6</option>
+                <option value="7">Class 7</option>
+                <option value="8">Class 8</option>
+                <option value="9">Class 9</option>
+                <option value="10">Class 10 (Board)</option>
+                <option value="11-science">Class 11 (Science)</option>
+                <option value="12-science">Class 12 (Science)</option>
+              </select>
+            </div>
+          </div>
+
+          <div class="form-group">
+            <label for="subject">Subject *</label>
+            <input type="text" id="subject" name="subject" [(ngModel)]="formData.subject" required
+              placeholder="Inquiry about Class 10 Maths & Science evening batch">
+          </div>
+
+          <div class="form-group">
+            <label for="message">Message *</label>
+            <textarea id="message" name="message" [(ngModel)]="formData.message" rows="4" required
+              placeholder="Share your board (CBSE/ICSE/SSC) or preferred timing..."></textarea>
+          </div>
+
+          <button type="submit" class="btn btn-primary submit-full" [disabled]="!contactForm.form.valid">
+            <i class="fa-solid fa-paper-plane"></i> Send Message
+          </button>
+        </form>
+      </div>
     </div>
+  </div>
 </section>
 
-<!-- Map Section -->
+<!-- Fixed Pune Map Section -->
 <section class="map-section">
-    <iframe
-        src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3806.4638706240286!2d78.3907661749666!3d17.43746228345862!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x3bcb9158f201b205%3A0x11bbe7be7792411b!2sGoogle%20Hyderabad!5e0!3m2!1sen!2sin!4v1695029302919!5m2!1sen!2sin"
-        width="100%" height="450" style="border:0;" allowfullscreen="" loading="lazy"
-        referrerpolicy="no-referrer-when-downgrade"></iframe>
+  <iframe title="Sai Classes Kakde Plaza Karvenagar Pune Map"
+    src="https://maps.google.com/maps?q=Kakde%20Plaza%20Karvenagar%20Pune%20411052&t=&z=16&ie=UTF8&iwloc=&output=embed"
+    width="100%" height="420" style="border:0;" allowfullscreen="" loading="lazy"
+    referrerpolicy="no-referrer-when-downgrade"></iframe>
 </section>

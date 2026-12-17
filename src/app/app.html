@@ -1,9 +1,17 @@
+@if (!isErpRoute()) {
 <app-navbar></app-navbar>
+}
+
 <main>
   <router-outlet></router-outlet>
 </main>
+
+@if (!isErpRoute()) {
 <app-footer></app-footer>
+}
 
 @if (enrollmentService.isOpen()) {
 <app-enrollment-modal></app-enrollment-modal>
 }
+
+<app-toast-container></app-toast-container>

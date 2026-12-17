@@ -1,28 +1,231 @@
 <div class="page-header">
-    <div class="container">
-        <h1>Our Courses</h1>
-        <p>Explore our wide range of courses designed to help students excel in their academic journey.</p>
-    </div>
+  <div class="container">
+    <span class="eyebrow"><i class="fa-solid fa-layer-group"></i> Academic Programs 2026–27</span>
+    <h1>Courses, Syllabi &amp; Fee Structure</h1>
+    <p>Explore structured batches for Class 5 to 12 across CBSE, ICSE, and State Boards with transparent fees.</p>
+  </div>
 </div>
 
+<!-- Courses Catalog -->
 <section class="section-padding">
-    <div class="container">
-        <div class="courses-grid">
-            <div class="course-card" *ngFor="let course of courses">
-                <div class="course-img">
-                    <img [src]="course.image" [alt]="course.title">
-                </div>
-                <div class="course-content">
-                    <div class="meta">
-                        <span class="badge">{{ course.class }}</span>
-                        <span class="duration"><i class="far fa-clock"></i> {{ course.duration }}</span>
-                    </div>
-                    <h3>{{ course.title }}</h3>
-                    <p>{{ course.description }}</p>
-                    <button class="btn btn-outline" (click)="openEnrollment()">Enroll Now</button>
-                </div>
-            </div>
-        </div>
+  <div class="container">
+    <div class="catalog-controls">
+      <div class="filter-pills" role="tablist" aria-label="Filter courses by stream">
+        @for (cat of categories; track cat) {
+          <button type="button" class="pill-btn" [class.active]="selectedCategory() === cat"
+            (click)="selectedCategory.set(cat)">
+            {{ cat === 'All' ? 'All Programs' : cat }}
+          </button>
+        }
+      </div>
+
+      <div class="search-box">
+        <i class="fa-solid fa-magnifying-glass"></i>
+        <input type="text" [ngModel]="searchTerm()" (ngModelChange)="searchTerm.set($event)"
+          placeholder="Search subject, board (CBSE/ICSE/HSC), or class..." aria-label="Search courses">
+      </div>
     </div>
 
+    @if (filteredCourses().length > 0) {
+      <div class="courses-grid">
+        @for (course of filteredCourses(); track course.id) {
+          <article class="course-card glass-card">
+            <div class="course-img">
+              <img [src]="course.image" [alt]="course.title">
+              <span class="batch-cap"><i class="fa-solid fa-users"></i> Max {{ course.batchLimit }}</span>
+            </div>
+            <div class="course-content">
+              <div class="meta">
+                <span class="badge">{{ course.classLabel }}</span>
+                <span class="duration"><i class="far fa-clock"></i> {{ course.duration }}</span>
+              </div>
+              <h3>{{ course.title }}</h3>
+              <p>{{ course.description }}</p>
+
+              <div class="board-tags">
+                @for (board of course.boards; track board) {
+                  <span class="board-chip">{{ board }}</span>
+                }
+              </div>
+
+              <p class="schedule-line"><i class="fa-regular fa-calendar"></i> {{ course.schedule }}</p>
+
+              <div class="card-actions">
+                <button type="button" class="btn btn-outline" (click)="openSyllabus(course)">
+                  <i class="fa-solid fa-list-check"></i> Syllabus
+                </button>
+                <button type="button" class="btn btn-primary" (click)="openEnrollment(course)">
+                  Enroll Now
+                </button>
+              </div>
+            </div>
+          </article>
+        }
+      </div>
+    } @else {
+      <div class="empty-courses glass-card">
+        <i class="fa-solid fa-book-open"></i>
+        <h3>No matching courses found</h3>
+        <p>Try clearing your search or switching back to All Programs.</p>
+        <button type="button" class="btn btn-primary" (click)="selectedCategory.set('All'); searchTerm.set('')">
+          Reset Filters
+        </button>
+      </div>
+    }
+  </div>
 </section>
+
+<!-- Interactive Fee & Merit Scholarship Estimator + Transparent Fee Table -->
+<section class="section-padding fees-section">
+  <div class="container">
+    <div class="section-header-center">
+      <span class="sub-heading">Transparent Pricing</span>
+      <h2 class="section-title">Fee Structure &amp; Scholarship Calculator</h2>
+      <p class="section-subtitle">
+        Estimate your monthly or annual tuition including annual-plan savings, sibling concession, and merit
+        scholarships.
+      </p>
+    </div>
+
+    <!-- Interactive Estimator -->
+    <div class="calculator-card glass-card">
+      <div class="calc-inputs">
+        <h3><i class="fa-solid fa-calculator"></i> Smart Fee Estimator</h3>
+        <div class="calc-grid">
+          <div class="calc-field">
+            <label for="calc-std">Select Standard</label>
+            <select id="calc-std" [ngModel]="calcStandardId()" (ngModelChange)="calcStandardId.set($event)">
+              @for (plan of feeStructure; track plan.id) {
+                <option [value]="plan.id">{{ plan.standard }} — {{ plan.subjects }}</option>
+              }
+            </select>
+          </div>
+
+          <div class="calc-field">
+            <label>Billing Plan</label>
+            <div class="toggle-group">
+              <button type="button" [class.active]="billingCycle() === 'yearly'" (click)="billingCycle.set('yearly')">
+                Annual (Save 17%)
+              </button>
+              <button type="button" [class.active]="billingCycle() === 'monthly'" (click)="billingCycle.set('monthly')">
+                Monthly
+              </button>
+            </div>
+          </div>
+
+          <div class="calc-field">
+            <label for="calc-merit">Previous Exam Score (Merit Scholarship)</label>
+            <select id="calc-merit" [ngModel]="meritDiscountPct()" (ngModelChange)="meritDiscountPct.set(+$event)">
+              <option [ngValue]="0">Standard Admission (0% Merit)</option>
+              <option [ngValue]="10">85% – 91.9% Score (10% Scholarship)</option>
+              <option [ngValue]="20">92%+ Score (20% Scholar Waiver)</option>
+            </select>
+          </div>
+
+          <label class="sibling-check">
+            <input type="checkbox" [ngModel]="hasSibling()" (ngModelChange)="hasSibling.set($event)">
+            <span>Include 10% Sibling Discount (Max combined concession 25%)</span>
+          </label>
+        </div>
+      </div>
+
+      <div class="calc-result">
+        <span class="result-label">Estimated Tuition ({{ selectedFeePlan().standard }})</span>
+        <div class="price-big">
+          @if (billingCycle() === 'yearly') {
+            ₹{{ feeSummary().payableYearly | number }}
+            <small>/ year</small>
+          } @else {
+            ₹{{ feeSummary().monthlyRate | number }}
+            <small>/ month</small>
+          }
+        </div>
+        <p class="equiv-note">
+          Effective cost: <strong>₹{{ feeSummary().perMonthEquivalent | number }}/month</strong>
+          • {{ selectedFeePlan().sessionsPerWeek }} classes/week
+        </p>
+
+        @if (feeSummary().totalSaved > 0) {
+          <div class="savings-pill">
+            <i class="fa-solid fa-piggy-bank"></i>
+            You save ₹{{ feeSummary().totalSaved | number }} per year
+            @if (feeSummary().combinedPct > 0) {
+              ({{ feeSummary().combinedPct }}% scholarship/sibling applied)
+            }
+          </div>
+        }
+
+        <button type="button" class="btn btn-secondary reserve-btn" (click)="bookFromCalculator()">
+          <i class="fa-solid fa-calendar-check"></i> Book Demo with This Plan
+        </button>
+      </div>
+    </div>
+
+    <!-- Restored Official Fee Table -->
+    <div class="fees-container glass-card">
+      <table class="fees-table">
+        <thead>
+          <tr>
+            <th>Standard</th>
+            <th>Subjects Included</th>
+            <th>Weekly Classes</th>
+            <th>Monthly Plan</th>
+            <th>Annual Plan (Best Value)</th>
+            <th>Action</th>
+          </tr>
+        </thead>
+        <tbody>
+          @for (item of feeStructure; track item.id) {
+            <tr>
+              <td class="std-cell">{{ item.standard }}</td>
+              <td>{{ item.subjects }}</td>
+              <td>{{ item.sessionsPerWeek }} days / wk</td>
+              <td class="price-cell">₹{{ item.monthly | number }}</td>
+              <td class="price-cell highlight">₹{{ item.yearly | number }}</td>
+              <td>
+                <button type="button" class="btn-table-select" (click)="calcStandardId.set(item.id)">
+                  Estimate
+                </button>
+              </td>
+            </tr>
+          }
+        </tbody>
+      </table>
+    </div>
+  </div>
+</section>
+
+<!-- Syllabus Drawer / Modal -->
+@if (activeSyllabusCourse(); as course) {
+  <div class="syllabus-backdrop" (click)="closeSyllabus()">
+    <div class="syllabus-modal" (click)="$event.stopPropagation()" role="dialog" aria-modal="true">
+      <button type="button" class="modal-x" (click)="closeSyllabus()" aria-label="Close syllabus">
+        <i class="fa-solid fa-xmark"></i>
+      </button>
+      <span class="badge">{{ course.classLabel }} • {{ course.category }}</span>
+      <h2>{{ course.title }}</h2>
+      <p class="syl-sub">{{ course.schedule }} • Max {{ course.batchLimit }} students</p>
+
+      <h4>Core Syllabus Modules</h4>
+      <ul class="syl-list">
+        @for (topic of course.syllabus; track topic) {
+          <li><i class="fa-solid fa-circle-check"></i> {{ topic }}</li>
+        }
+      </ul>
+
+      <h4>Batch Highlights</h4>
+      <div class="syl-chips">
+        @for (hl of course.highlights; track hl) {
+          <span class="board-chip">{{ hl }}</span>
+        }
+      </div>
+
+      <div class="syl-footer">
+        <button type="button" class="btn btn-outline" (click)="closeSyllabus()">Close</button>
+        <button type="button" class="btn btn-primary" (click)="closeSyllabus(); openEnrollment(course)">
+          Book Free Demo for This Course
+        </button>
+      </div>
+    </div>
+  </div>
+}
