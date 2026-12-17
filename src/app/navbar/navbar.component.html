@@ -1,18 +1,45 @@
-<nav class="navbar">
-    <div class="container navbar-container">
-        <a routerLink="/" class="logo">
-            <i class="fas fa-graduation-cap"></i> Sai_Class
-        </a>
-        <button class="menu-toggle" (click)="toggleMenu()" aria-label="Toggle Navigation">
-            <i class="fas" [class.fa-bars]="!isMenuOpen" [class.fa-times]="isMenuOpen"></i>
-        </button>
-        <ul class="nav-links" [class.active]="isMenuOpen">
-            <li><a routerLink="/" routerLinkActive="active" [routerLinkActiveOptions]="{exact: true}"
-                    (click)="isMenuOpen = false">Home</a></li>
-            <li><a routerLink="/courses" routerLinkActive="active" (click)="isMenuOpen = false">Courses</a></li>
-            <li><a routerLink="/about" routerLinkActive="active" (click)="isMenuOpen = false">About Us</a></li>
-            <li><a routerLink="/contact" routerLinkActive="active" (click)="isMenuOpen = false">Contact</a></li>
-            <li><button class="btn btn-secondary join-btn" (click)="openEnrollment()">Join Now</button></li>
-        </ul>
+<header class="site-header">
+  <div class="top-strip">
+    <div class="container top-strip-inner">
+      <span><i class="fa-solid fa-location-dot"></i> Kakde Plaza, Karvenagar, Pune 411052</span>
+      <div class="top-strip-links">
+        <a href="tel:+919850023955"><i class="fa-solid fa-phone"></i> +91 98500 23955</a>
+        <span class="sep">|</span>
+        <a routerLink="/erp" class="erp-mini-link"><i class="fa-solid fa-shield-halved"></i> ERP Portal</a>
+      </div>
     </div>
-</nav>
+  </div>
+
+  <nav class="navbar" aria-label="Main navigation">
+    <div class="container navbar-container">
+      <a routerLink="/" class="logo" (click)="closeMenu()">
+        <span class="logo-badge"><i class="fa-solid fa-graduation-cap"></i></span>
+        <span class="logo-text">
+          <strong>Sai Classes</strong>
+          <small>Excellence in Education</small>
+        </span>
+      </a>
+
+      <button class="menu-toggle" (click)="toggleMenu()" [attr.aria-expanded]="isMenuOpen" aria-label="Toggle Navigation">
+        <i class="fas" [class.fa-bars]="!isMenuOpen" [class.fa-times]="isMenuOpen"></i>
+      </button>
+
+      <ul class="nav-links" [class.active]="isMenuOpen">
+        <li>
+          <a routerLink="/" routerLinkActive="active" [routerLinkActiveOptions]="{ exact: true }" (click)="closeMenu()">
+            Home
+          </a>
+        </li>
+        <li><a routerLink="/courses" routerLinkActive="active" (click)="closeMenu()">Courses &amp; Fees</a></li>
+        <li><a routerLink="/about" routerLinkActive="active" (click)="closeMenu()">About &amp; Faculty</a></li>
+        <li><a routerLink="/contact" routerLinkActive="active" (click)="closeMenu()">Contact</a></li>
+        <li class="mobile-erp-item"><a routerLink="/erp" (click)="closeMenu()"><i class="fa-solid fa-gauge-high"></i> ERP Portal</a></li>
+        <li>
+          <button type="button" class="btn btn-secondary join-btn" (click)="openEnrollment()">
+            <i class="fa-solid fa-sparkles"></i> Book Free Demo
+          </button>
+        </li>
+      </ul>
+    </div>
+  </nav>
+</header>

@@ -1,144 +1,301 @@
+<!-- Hero Section -->
 <section class="hero">
-    <div class="hero-overlay"></div>
-    <div class="container hero-content">
-        <h1>Unlock Your True Potential with <span class="highlight">Sai_Class</span></h1>
-        <p>Join the best tuition center for personalized learning and academic excellence. We build the foundation for a
-            bright future.</p>
-        <div class="hero-buttons">
-            <a routerLink="/courses" class="btn btn-primary">Explore Courses</a>
-            <a routerLink="/contact" class="btn btn-secondary">Book a Demo</a>
-        </div>
+  <div class="container hero-grid">
+    <div class="hero-content">
+      <span class="hero-pill">
+        <i class="fa-solid fa-award"></i> Admissions Open 2026–27 • Karvenagar, Pune
+      </span>
+      <h1>Unlock Your True Academic Potential with <span class="highlight">Sai Classes</span></h1>
+      <p>
+        Personalized coaching for Class 5 to 12 across CBSE, ICSE, and State Boards. Small batches, dedicated
+        mentors, and proven weekly evaluation built for top board results.
+      </p>
+      <div class="hero-buttons">
+        <a routerLink="/courses" class="btn btn-secondary">
+          <i class="fa-solid fa-book-open"></i> Explore Courses &amp; Fees
+        </a>
+        <button type="button" class="btn btn-ghost-light" (click)="bookDemo()">
+          <i class="fa-solid fa-calendar-check"></i> Book Free Demo Class
+        </button>
+      </div>
+      <div class="hero-trust">
+        <span><i class="fa-solid fa-circle-check"></i> Max 20 Students / Batch</span>
+        <span><i class="fa-solid fa-circle-check"></i> 2 Free Trial Sessions</span>
+        <span><i class="fa-solid fa-circle-check"></i> Weekly Parent Reports</span>
+      </div>
     </div>
+
+    <div class="hero-showcase">
+      <div class="stat-hero-card">
+        <div class="card-top">
+          <span class="live-dot"></span> Academic Track Record
+        </div>
+        <div class="hero-metrics">
+          <div class="h-metric">
+            <strong>98.5%</strong>
+            <span>Highest Board Score</span>
+          </div>
+          <div class="h-metric">
+            <strong>500+</strong>
+            <span>Students Mentored</span>
+          </div>
+          <div class="h-metric">
+            <strong>14+ Yrs</strong>
+            <span>Teaching Legacy</span>
+          </div>
+          <div class="h-metric">
+            <strong>1:20</strong>
+            <span>Mentor-Batch Ratio</span>
+          </div>
+        </div>
+        <a href="#readiness-quiz" class="quiz-teaser">
+          <div>
+            <strong>1-Min Readiness Check</strong>
+            <small>Test Maths, Science &amp; Physics basics</small>
+          </div>
+          <i class="fa-solid fa-arrow-right"></i>
+        </a>
+      </div>
+    </div>
+  </div>
 </section>
 
-<!-- Features Section -->
+<!-- Why Sai Classes -->
 <section class="section-padding features">
-    <div class="container">
-        <div class="features-grid">
-            <div class="feature-card" *ngFor="let item of highlights">
-                <div class="icon-box">
-                    <i class="fas" [ngClass]="item.icon"></i>
-                </div>
-                <h3>{{ item.title }}</h3>
-                <p>{{ item.description }}</p>
-            </div>
+  <div class="container">
+    <div class="features-grid">
+      @for (item of highlights; track item.title) {
+        <div class="feature-card glass-card">
+          <div class="icon-box">
+            <i class="fas" [ngClass]="item.icon"></i>
+          </div>
+          <h3>{{ item.title }}</h3>
+          <p>{{ item.description }}</p>
         </div>
+      }
     </div>
+  </div>
 </section>
 
 <!-- About Preview -->
 <section class="section-padding about-preview">
-    <div class="container">
-        <div class="about-grid">
-            <div class="about-image">
-                <img src="https://images.unsplash.com/photo-1522202176988-66273c2fd55f?ixlib=rb-4.0.3&auto=format&fit=crop&w=1000&q=80"
-                    alt="Students learning" width="600" height="400">
-            </div>
-            <div class="about-text">
-                <h4 class="sub-heading">About Us</h4>
-                <h2 class="section-title" style="text-align: left;">Committed to Excellence in Education</h2>
-                <p>At Sai_Class, we believe that every student has the potential to excel. Our personalized teaching
-                    methodology, combined with regular assessments and doubt-clearing sessions, ensures that no student
-                    is left behind.</p>
-                <ul class="check-list">
-                    <li><i class="fas fa-check-circle"></i> Small Batch Sizes</li>
-                    <li><i class="fas fa-check-circle"></i> Individual Attention</li>
-                    <li><i class="fas fa-check-circle"></i> Regular Progress Tracking</li>
-                </ul>
-                <a routerLink="/about" class="btn btn-primary">Learn More</a>
-            </div>
-        </div>
+  <div class="container">
+    <div class="about-grid">
+      <div class="about-image">
+        <img
+          src="https://images.unsplash.com/photo-1522202176988-66273c2fd55f?ixlib=rb-4.0.3&auto=format&fit=crop&w=1000&q=80"
+          alt="Students collaborating at Sai Classes" width="600" height="400">
+      </div>
+      <div class="about-text">
+        <span class="sub-heading">The Sai Classes Method</span>
+        <h2 class="section-title left-align">Committed to Clarity, Discipline &amp; Confidence</h2>
+        <p>
+          At Sai Classes, we replace rote memorization with deep conceptual clarity. Every chapter moves through a
+          structured loop: intuitive board-aligned lectures, guided problem sets, Sunday testing, and 1-on-1 doubt
+          clinics.
+        </p>
+        <ul class="check-list">
+          <li><i class="fas fa-check-circle"></i> Dedicated Doubt-Clearing Clinics Every Saturday</li>
+          <li><i class="fas fa-check-circle"></i> Board-Style Step-Marking Answer Evaluation</li>
+          <li><i class="fas fa-check-circle"></i> Direct Parent Progress Updates via ERP Tracking</li>
+        </ul>
+        <a routerLink="/about" class="btn btn-primary">Meet Our Faculty <i class="fa-solid fa-arrow-right"></i></a>
+      </div>
     </div>
+  </div>
 </section>
 
 <!-- Popular Courses -->
 <section class="section-padding courses-preview">
-    <div class="container">
-        <h2 class="section-title">Popular Courses</h2>
-        <p class="section-subtitle">Tailored courses designed to help students grasp complex concepts easily.</p>
-        <div class="courses-grid">
-            <div class="course-card" *ngFor="let course of courses">
-                <div class="course-img">
-                    <img [src]="course.image" [alt]="course.title">
-                </div>
-                <div class="course-content">
-                    <span class="badge">{{ course.class }}</span>
-                    <h3>{{ course.title }}</h3>
-                    <p>{{ course.description }}</p>
-                    <a routerLink="/courses" class="learn-more">View Details <i class="fas fa-arrow-right"></i></a>
-                </div>
-            </div>
-        </div>
-        <div style="text-align: center; margin-top: 40px;">
-            <a routerLink="/courses" class="btn btn-primary">View All Courses</a>
-        </div>
+  <div class="container">
+    <div class="section-header-center">
+      <span class="sub-heading">Structured Batches</span>
+      <h2 class="section-title">Popular Academic Programs</h2>
+      <p class="section-subtitle">Carefully paced programs for Class 5–12 across CBSE, ICSE, and State Boards.</p>
     </div>
+
+    <div class="courses-grid">
+      @for (course of courses; track course.id) {
+        <div class="course-card glass-card">
+          <div class="course-img">
+            <img [src]="course.image" [alt]="course.title">
+            <span class="course-duration"><i class="far fa-clock"></i> {{ course.duration }}</span>
+          </div>
+          <div class="course-content">
+            <span class="badge">{{ course.classLabel }}</span>
+            <h3>{{ course.title }}</h3>
+            <p>{{ course.description }}</p>
+            <div class="course-footer">
+              <button type="button" class="btn btn-outline btn-sm" (click)="bookDemo(course)">Book Demo</button>
+              <a routerLink="/courses" class="learn-more">Syllabus &amp; Fees <i class="fas fa-arrow-right"></i></a>
+            </div>
+          </div>
+        </div>
+      }
+    </div>
+
+    <div class="center-cta">
+      <a routerLink="/courses" class="btn btn-primary">Explore All 7 Programs &amp; Fee Calculator</a>
+    </div>
+  </div>
 </section>
 
-<!-- Testimonials Section -->
-<section class="section-padding testimonials-section">
-    <div class="container">
-        <h2 class="section-title">What Our Students Say</h2>
-        <p class="section-subtitle">Real success stories from our dedicated students and parents.</p>
-        <div class="testimonials-grid">
-            <div class="testimonial-card" *ngFor="let item of testimonials">
-                <div class="quote-icon"><i class="fas fa-quote-left"></i></div>
-                <p class="quote-text">{{ item.quote }}</p>
-                <div class="user-info">
-                    <img [src]="item.image" [alt]="item.name">
-                    <div>
-                        <h4>{{ item.name }}</h4>
-                        <span>{{ item.role }}</span>
-                    </div>
-                </div>
-            </div>
-        </div>
+<!-- Interactive Feature: 1-Min Readiness Quiz -->
+<section id="readiness-quiz" class="section-padding quiz-section">
+  <div class="container">
+    <div class="section-header-center">
+      <span class="sub-heading">Interactive Challenge</span>
+      <h2 class="section-title">1-Minute Concept Readiness Check</h2>
+      <p class="section-subtitle">
+        Try 5 quick questions across Maths, Science, Physics, and English to see instant concept explanations.
+      </p>
     </div>
-</section>
-
-<!-- Gallery Section -->
-<section class="section-padding gallery-section">
-    <div class="container">
-        <h2 class="section-title">Campus Life</h2>
-        <p class="section-subtitle">A glimpse into our vibrant learning environment.</p>
-        <div class="gallery-grid">
-            <div class="gallery-item" *ngFor="let img of galleryImages">
-                <img [src]="img" alt="Gallery Image">
-                <div class="gallery-overlay">
-                    <i class="fas fa-search-plus"></i>
-                </div>
-            </div>
-        </div>
-    </div>
+    <app-readiness-quiz></app-readiness-quiz>
+  </div>
 </section>
 
 <!-- Hall of Fame -->
 <section class="section-padding hall-of-fame-section">
-    <div class="container">
-        <h2 class="section-title">Hall of Fame</h2>
-        <p class="section-subtitle">Celebrating our top achievers.</p>
-        <div class="toppers-grid">
-            <div class="topper-card" *ngFor="let student of toppers">
-                <div class="topper-img">
-                    <img [src]="student.image" [alt]="student.name">
-                    <div class="rank-badge"><i class="fas fa-trophy"></i></div>
-                </div>
-                <h3>{{ student.name }}</h3>
-                <p class="topper-class">{{ student.class }}</p>
-                <div class="percentage">{{ student.percentage }}</div>
-            </div>
+  <div class="container">
+    <div class="section-header-center">
+      <span class="sub-heading">Board Results</span>
+      <h2 class="section-title">Hall of Fame</h2>
+      <p class="section-subtitle">Celebrating our high-achieving scholars who led their schools and boards.</p>
+    </div>
+
+    <div class="toppers-grid">
+      @for (student of toppers; track student.name) {
+        <div class="topper-card glass-card">
+          <div class="topper-img">
+            <img [src]="student.image" [alt]="student.name">
+            <div class="rank-badge"><i class="fas fa-trophy"></i></div>
+          </div>
+          <h3>{{ student.name }}</h3>
+          <p class="topper-class">{{ student.class }}</p>
+          <div class="percentage">{{ student.percentage }}</div>
+          <small class="subject-honor">{{ student.badge }}</small>
         </div>
+      }
     </div>
+  </div>
 </section>
 
+<!-- Testimonials -->
+<section class="section-padding testimonials-section">
+  <div class="container">
+    <div class="section-header-center">
+      <span class="sub-heading">Student &amp; Parent Voices</span>
+      <h2 class="section-title">What Families Say About Us</h2>
+      <p class="section-subtitle">Real outcomes from Karvenagar students and parents.</p>
+    </div>
+    <div class="testimonials-grid">
+      @for (item of testimonials; track item.name) {
+        <div class="testimonial-card glass-card">
+          <div class="stars" aria-label="5 out of 5 stars">
+            <i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i>
+            <i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i>
+          </div>
+          <p class="quote-text">“{{ item.quote }}”</p>
+          <div class="user-info">
+            <img [src]="item.image" [alt]="item.name">
+            <div>
+              <h4>{{ item.name }}</h4>
+              <span>{{ item.role }}</span>
+            </div>
+          </div>
+        </div>
+      }
+    </div>
+  </div>
+</section>
 
+<!-- Campus Gallery with Interactive Lightbox -->
+<section class="section-padding gallery-section">
+  <div class="container">
+    <div class="section-header-center">
+      <span class="sub-heading">Learning Spaces</span>
+      <h2 class="section-title">Life at Sai Classes</h2>
+      <p class="section-subtitle">Click any photograph to inspect our classrooms, study hub, and doubt clinics.</p>
+    </div>
 
+    <div class="gallery-grid">
+      @for (item of galleryItems; track item.title; let i = $index) {
+        <button type="button" class="gallery-item" (click)="openLightbox(i)" [attr.aria-label]="'Open ' + item.title">
+          <img [src]="item.url" [alt]="item.title">
+          <div class="gallery-overlay">
+            <span class="gallery-tag">{{ item.tag }}</span>
+            <h4>{{ item.title }}</h4>
+            <span class="zoom-hint"><i class="fas fa-expand"></i> Click to view</span>
+          </div>
+        </button>
+      }
+    </div>
+  </div>
+</section>
 
-<!-- CTA Section -->
+<!-- FAQ Accordion (Restored & Enhanced) -->
+<section class="section-padding faq-section">
+  <div class="container">
+    <div class="section-header-center">
+      <span class="sub-heading">Common Questions</span>
+      <h2 class="section-title">Frequently Asked Questions</h2>
+      <p class="section-subtitle">Everything parents ask before starting a free trial batch.</p>
+    </div>
+
+    <div class="faq-container">
+      @for (faq of faqs; track faq.question; let i = $index) {
+        <div class="faq-item" [class.active]="faq.open">
+          <button type="button" class="faq-question" (click)="toggleFaq(i)" [attr.aria-expanded]="faq.open">
+            <span>{{ faq.question }}</span>
+            <i class="fas fa-chevron-down"></i>
+          </button>
+          @if (faq.open) {
+            <div class="faq-answer">
+              <p>{{ faq.answer }}</p>
+            </div>
+          }
+        </div>
+      }
+    </div>
+  </div>
+</section>
+
+<!-- Final CTA -->
 <section class="section-padding cta-section">
-    <div class="container cta-content">
-        <h2>Ready to start your journey?</h2>
-        <p>Contact us today to schedule a free consultation and evaluation.</p>
-        <a routerLink="/contact" class="btn btn-secondary">Get in Touch</a>
+  <div class="container cta-content">
+    <h2>Ready to Experience Sai Classes?</h2>
+    <p>Visit Shop No. 237, 2nd Floor, Kakde Plaza, Karvenagar or book 2 free demo classes today.</p>
+    <div class="cta-actions">
+      <button type="button" class="btn btn-secondary" (click)="bookDemo()">
+        <i class="fa-solid fa-sparkles"></i> Book Free Demo Class
+      </button>
+      <a routerLink="/contact" class="btn btn-ghost-light">
+        <i class="fa-solid fa-map-location-dot"></i> Visit Our Center
+      </a>
     </div>
+  </div>
 </section>
+
+<!-- Gallery Lightbox Modal -->
+@if (activeLightboxIndex() !== null) {
+  @let current = galleryItems[activeLightboxIndex()!];
+  <div class="lightbox-backdrop" (click)="closeLightbox()">
+    <div class="lightbox-dialog" (click)="$event.stopPropagation()" role="dialog" aria-modal="true">
+      <button type="button" class="lb-close" (click)="closeLightbox()" aria-label="Close gallery">
+        <i class="fa-solid fa-xmark"></i>
+      </button>
+      <button type="button" class="lb-nav lb-prev" (click)="stepLightbox(-1)" aria-label="Previous photo">
+        <i class="fa-solid fa-chevron-left"></i>
+      </button>
+      <img [src]="current.url" [alt]="current.title">
+      <button type="button" class="lb-nav lb-next" (click)="stepLightbox(1)" aria-label="Next photo">
+        <i class="fa-solid fa-chevron-right"></i>
+      </button>
+      <div class="lb-caption">
+        <span class="badge">{{ current.tag }}</span>
+        <h3>{{ current.title }}</h3>
+        <p>{{ current.caption }}</p>
+      </div>
+    </div>
+  </div>
+}

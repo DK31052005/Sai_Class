@@ -1,148 +1,195 @@
-<div class="dashboard-header">
-    <div class="header-content">
-        <h1>Dashboard Overview</h1>
-        <p class="subtitle">Monitor key metrics and today's activity</p>
-    </div>
-    <div class="header-actions">
-        <button class="btn btn-primary" title="Export Report">
-            <i class="fa-solid fa-download"></i> Export
-        </button>
-        <button class="btn btn-gradient">
-            <i class="fa-solid fa-plus"></i> New Batch
-        </button>
-    </div>
+<div class="erp-page-header">
+  <div>
+    <h1>Dashboard Overview</h1>
+    <p class="subtitle">Live institute metrics, website demo requests, and batch occupancy</p>
+  </div>
+  <div class="header-actions">
+    <button type="button" class="btn btn-outline" (click)="exportStudentsCsv()">
+      <i class="fa-solid fa-download"></i> Export CSV
+    </button>
+    <a routerLink="/erp/batches" class="btn btn-gradient">
+      <i class="fa-solid fa-plus"></i> Manage Batches
+    </a>
+  </div>
 </div>
 
+<!-- Live KPI Grid -->
 <div class="metrics-grid">
-    <!-- Total Students Card -->
-    <div class="metric-card glass-card">
-        <div class="card-icon blue-gradient">
-            <i class="fa-solid fa-user-graduate"></i>
-        </div>
-        <div class="card-details">
-            <h3>Total Students</h3>
-            <div class="value-row">
-                <span class="value">428</span>
-                <span class="trend positive"><i class="fa-solid fa-arrow-up"></i> 12%</span>
-            </div>
-        </div>
+  <div class="metric-card glass-card">
+    <div class="card-icon blue-gradient"><i class="fa-solid fa-user-graduate"></i></div>
+    <div class="card-details">
+      <h3>Total Students</h3>
+      <div class="value-row">
+        <span class="value">{{ totalStudents() }}</span>
+        <span class="trend positive">{{ activeStudents() }} Active</span>
+      </div>
     </div>
+  </div>
 
-    <!-- Active Batches Card -->
-    <div class="metric-card glass-card">
-        <div class="card-icon indigo-gradient">
-            <i class="fa-solid fa-layer-group"></i>
-        </div>
-        <div class="card-details">
-            <h3>Active Batches</h3>
-            <div class="value-row">
-                <span class="value">14</span>
-                <span class="trend neutral"><i class="fa-solid fa-minus"></i> 0%</span>
-            </div>
-        </div>
+  <div class="metric-card glass-card">
+    <div class="card-icon indigo-gradient"><i class="fa-solid fa-layer-group"></i></div>
+    <div class="card-details">
+      <h3>Active Batches</h3>
+      <div class="value-row">
+        <span class="value">{{ activeBatches() }}</span>
+        <span class="trend neutral">Max 20/batch</span>
+      </div>
     </div>
+  </div>
 
-    <!-- Faculty Staff Card -->
-    <div class="metric-card glass-card">
-        <div class="card-icon orange-gradient">
-            <i class="fa-solid fa-chalkboard-user"></i>
-        </div>
-        <div class="card-details">
-            <h3>Faculty Staff</h3>
-            <div class="value-row">
-                <span class="value">24</span>
-                <span class="trend positive"><i class="fa-solid fa-arrow-up"></i> 2%</span>
-            </div>
-        </div>
+  <div class="metric-card glass-card">
+    <div class="card-icon orange-gradient"><i class="fa-solid fa-chalkboard-user"></i></div>
+    <div class="card-details">
+      <h3>Core Faculty</h3>
+      <div class="value-row">
+        <span class="value">{{ facultyCount }}</span>
+        <span class="trend positive">4 Subjects</span>
+      </div>
     </div>
+  </div>
 
-    <!-- Monthly Revenue Card -->
-    <div class="metric-card glass-card">
-        <div class="card-icon green-gradient">
-            <i class="fa-solid fa-indian-rupee-sign"></i>
-        </div>
-        <div class="card-details">
-            <h3>Monthly Revenue</h3>
-            <div class="value-row">
-                <span class="value">₹3.2L</span>
-                <span class="trend positive"><i class="fa-solid fa-arrow-up"></i> 8%</span>
-            </div>
-        </div>
+  <div class="metric-card glass-card">
+    <div class="card-icon green-gradient"><i class="fa-solid fa-indian-rupee-sign"></i></div>
+    <div class="card-details">
+      <h3>Fees Collected</h3>
+      <div class="value-row">
+        <span class="value">₹{{ revenueCollected() | number }}</span>
+        <span class="trend neutral">₹{{ pendingFees() | number }} due</span>
+      </div>
     </div>
+  </div>
 </div>
 
+<!-- Main Analytics & Actions Row -->
 <div class="dashboard-content">
-    <div class="recent-activity glass-card">
-        <div class="card-header">
-            <h2>Recent Enrollments</h2>
-            <a href="#" class="view-all">View All</a>
-        </div>
-        <div class="activity-list">
-            <!-- Activity Item 1 -->
-            <div class="activity-item">
-                <div class="activity-icon student-icon">
-                    <i class="fa-solid fa-user-plus"></i>
-                </div>
-                <div class="activity-details">
-                    <h4>Rahul Sharma</h4>
-                    <p>Enrolled in 10th Grade Science - Morning Batch</p>
-                </div>
-                <span class="activity-time">2 hours ago</span>
+  <!-- Website Inquiries & Batch Chart -->
+  <div class="left-stack">
+    <div class="glass-card">
+      <div class="card-header">
+        <h2><i class="fa-solid fa-inbox"></i> Website Demo &amp; Admission Inquiries</h2>
+        <span class="badge">{{ inquiries().length }} Total</span>
+      </div>
+      <div class="inquiries-list">
+        @for (inq of inquiries(); track inq.id) {
+          <div class="inquiry-row">
+            <div>
+              <strong>{{ inq.name }}</strong>
+              <span class="inq-meta">Class {{ inq.standard }} • {{ inq.phone }} • {{ inq.preferredBatch }}</span>
+              @if (inq.message) {
+                <p class="inq-msg">{{ inq.message }}</p>
+              }
             </div>
-            <!-- Activity Item 2 -->
-            <div class="activity-item">
-                <div class="activity-icon fee-icon">
-                    <i class="fa-solid fa-receipt"></i>
-                </div>
-                <div class="activity-details">
-                    <h4>Priya Patel</h4>
-                    <p>Fee payment of ₹15,000 received</p>
-                </div>
-                <span class="activity-time">5 hours ago</span>
-            </div>
-            <!-- Activity Item 3 -->
-            <div class="activity-item">
-                <div class="activity-icon attendance-icon">
-                    <i class="fa-solid fa-clipboard-user"></i>
-                </div>
-                <div class="activity-details">
-                    <h4>Amit Singh</h4>
-                    <p>Marked absent for 3 consecutive days</p>
-                </div>
-                <span class="activity-time">Yesterday</span>
-            </div>
-        </div>
+            @if (inq.status !== 'Admitted') {
+              <button type="button" class="btn btn-primary btn-xs" (click)="admitInquiry(inq.id)">
+                <i class="fa-solid fa-user-check"></i> Admit Student
+              </button>
+            } @else {
+              <span class="status-badge active">Admitted</span>
+            }
+          </div>
+        } @empty {
+          <p class="muted">No website inquiries yet.</p>
+        }
+      </div>
     </div>
 
-    <div class="quick-actions glass-card">
-        <div class="card-header">
-            <h2>Quick Actions</h2>
-        </div>
-        <div class="actions-grid">
-            <button class="action-btn">
-                <div class="action-icon" style="background: rgba(99, 102, 241, 0.1); color: var(--erp-primary);">
-                    <i class="fa-solid fa-user-plus"></i>
-                </div>
-                <span>Add Student</span>
-            </button>
-            <button class="action-btn">
-                <div class="action-icon" style="background: rgba(16, 185, 129, 0.1); color: var(--success-color);">
-                    <i class="fa-solid fa-receipt"></i>
-                </div>
-                <span>Record Fee</span>
-            </button>
-            <button class="action-btn">
-                <div class="action-icon" style="background: rgba(245, 158, 11, 0.1); color: var(--warning-color);">
-                    <i class="fa-solid fa-clipboard-check"></i>
-                </div>
-                <span>Mark Attendance</span>
-            </button>
-            <button class="action-btn">
-                <div class="action-icon" style="background: rgba(239, 68, 68, 0.1); color: var(--danger-color);">
-                    <i class="fa-solid fa-bullhorn"></i>
-                </div>
-                <span>Send Notice</span>
-            </button>
-        </div>
+    <div class="glass-card">
+      <div class="card-header">
+        <h2><i class="fa-solid fa-chart-bar"></i> Batch Enrollment Occupancy</h2>
+        <a routerLink="/erp/batches" class="view-all">All Batches</a>
+      </div>
+      <div class="bars-list">
+        @for (batch of batchUtilization(); track batch.id) {
+          <div class="bar-item">
+            <div class="bar-top">
+              <strong>{{ batch.name }}</strong>
+              <span>{{ batch.enrolled }} / {{ batch.capacity }} students ({{ batch.pct }}%)</span>
+            </div>
+            <div class="bar-track">
+              <div class="bar-fill" [style.width.%]="batch.pct"></div>
+            </div>
+          </div>
+        }
+      </div>
     </div>
+  </div>
+
+  <!-- Right Column: Quick Actions & Activity -->
+  <div class="right-stack">
+    <div class="glass-card">
+      <div class="card-header">
+        <h2>Quick Actions</h2>
+      </div>
+      <div class="actions-grid">
+        <button type="button" class="action-btn" (click)="navigateTo('/erp/students/new')">
+          <div class="action-icon indigo"><i class="fa-solid fa-user-plus"></i></div>
+          <span>Add Student</span>
+        </button>
+        <button type="button" class="action-btn" (click)="navigateTo('/erp/fees')">
+          <div class="action-icon green"><i class="fa-solid fa-receipt"></i></div>
+          <span>Record Fee</span>
+        </button>
+        <button type="button" class="action-btn" (click)="navigateTo('/erp/attendance')">
+          <div class="action-icon amber"><i class="fa-solid fa-clipboard-check"></i></div>
+          <span>Attendance</span>
+        </button>
+        <button type="button" class="action-btn" (click)="openNoticeModal()">
+          <div class="action-icon rose"><i class="fa-solid fa-bullhorn"></i></div>
+          <span>Send Notice</span>
+        </button>
+      </div>
+    </div>
+
+    <div class="glass-card">
+      <div class="card-header">
+        <h2>Recent Activity</h2>
+        <a routerLink="/erp/students" class="view-all">Directory</a>
+      </div>
+      <div class="activity-list">
+        @for (act of activities().slice(0, 5); track act.id) {
+          <div class="activity-item">
+            <div class="activity-icon" [class]="act.kind"><i class="fa-solid fa-bolt"></i></div>
+            <div class="activity-details">
+              <h4>{{ act.title }}</h4>
+              <p>{{ act.detail }}</p>
+            </div>
+            <span class="activity-time">{{ act.timeLabel }}</span>
+          </div>
+        }
+      </div>
+    </div>
+  </div>
 </div>
+
+<!-- Notice Modal -->
+@if (showNoticeModal()) {
+  <div class="modal-backdrop" (click)="showNoticeModal.set(false)">
+    <div class="modal-box" (click)="$event.stopPropagation()">
+      <h3>Publish Academy Notice</h3>
+      <form (ngSubmit)="submitNotice()">
+        <div class="field">
+          <label for="n-title">Notice Title</label>
+          <input id="n-title" type="text" [(ngModel)]="noticeTitle" name="title" required
+            placeholder="e.g. Sunday Test Timings Updated">
+        </div>
+        <div class="field">
+          <label for="n-aud">Target Audience</label>
+          <select id="n-aud" [(ngModel)]="noticeAudience" name="audience">
+            <option>All Batches (Class 5–12)</option>
+            <option>Class 10 Board Batches</option>
+            <option>Class 11–12 Science</option>
+          </select>
+        </div>
+        <div class="field">
+          <label for="n-msg">Message</label>
+          <textarea id="n-msg" rows="3" [(ngModel)]="noticeMessage" name="msg" required
+            placeholder="Write announcement details..."></textarea>
+        </div>
+        <div class="modal-actions">
+          <button type="button" class="btn btn-outline" (click)="showNoticeModal.set(false)">Cancel</button>
+          <button type="submit" class="btn btn-gradient">Publish Notice</button>
+        </div>
+      </form>
+    </div>
+  </div>
+}

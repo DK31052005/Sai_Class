@@ -1,40 +1,84 @@
 <footer class="footer">
-    <div class="container">
-        <div class="footer-content">
-            <div class="footer-section about">
-                <h3><i class="fas fa-graduation-cap"></i> Sai_Class</h3>
-                <p>Empowering students to achieve academic excellence through personalized tuition and expert guidance.
-                </p>
-                <div class="socials">
-                    <a href="#"><i class="fab fa-facebook"></i></a>
-
-                </div>
-            </div>
-            <div class="footer-section links">
-                <h3>Quick Links</h3>
-                <ul>
-                    <li><a routerLink="/">Home</a></li>
-                    <li><a routerLink="/courses">Courses</a></li>
-                    <li><a routerLink="/about">About Us</a></li>
-                    <li><a routerLink="/contact">Contact</a></li>
-                </ul>
-            </div>
-            <div class="footer-section contact">
-                <h3>Contact Us</h3>
-                <ul>
-                    <li><i class="fas fa-map-marker-alt"></i> Sai Classes <br>
-                        Shop No. 237 second floor <br>
-                        Kakde Plaza Karvenagar<br>
-                        Pune 411052<br> </li>
-                    <a href="https://g.co/kgs/SE4ZpZL" target="_blank">Sai_Class Location</a>
-
-                    <li><i class="fas fa-phone"></i> +91 9850023955</li>
-                    <li><i class="fas fa-envelope"></i> saiclasses.kokate@gmail.com</li>
-                </ul>
-            </div>
+  <div class="container">
+    <div class="footer-content">
+      <div class="footer-section about">
+        <div class="footer-brand">
+          <span class="brand-icon"><i class="fa-solid fa-graduation-cap"></i></span>
+          <div>
+            <h3>Sai Classes</h3>
+            <small>Karvenagar, Pune</small>
+          </div>
         </div>
-        <div class="footer-bottom">
-            <p>&copy; {{ currentYear }} Sai_Class. All rights reserved.</p>
+        <p>
+          Empowering Class 5–12 students across CBSE, ICSE, and State Boards with concept-first teaching, small cohorts,
+          and disciplined weekly testing.
+        </p>
+        <div class="socials">
+          <a href="https://wa.me/919850023955" target="_blank" rel="noopener noreferrer" aria-label="WhatsApp Sai Classes">
+            <i class="fab fa-whatsapp"></i>
+          </a>
+          <a href="tel:+919850023955" aria-label="Call Sai Classes">
+            <i class="fas fa-phone"></i>
+          </a>
+          <a href="mailto:saiclasses.kokate@gmail.com" aria-label="Email Sai Classes">
+            <i class="fas fa-envelope"></i>
+          </a>
+          <a href="https://g.co/kgs/SE4ZpZL" target="_blank" rel="noopener noreferrer" aria-label="Find on Google Maps">
+            <i class="fas fa-location-dot"></i>
+          </a>
         </div>
+      </div>
+
+      <div class="footer-section links">
+        <h3>Explore</h3>
+        <ul>
+          <li><a routerLink="/">Home</a></li>
+          <li><a routerLink="/courses">Courses &amp; Fee Calculator</a></li>
+          <li><a routerLink="/about">About &amp; Faculty</a></li>
+          <li><a routerLink="/contact">Contact &amp; Directions</a></li>
+          <li><button type="button" class="footer-link-btn" (click)="bookDemo()">Book Free Demo Class</button></li>
+        </ul>
+      </div>
+
+      <div class="footer-section links">
+        <h3>Academic Programs</h3>
+        <ul>
+          <li><a routerLink="/courses">Class 5–8 Foundation</a></li>
+          <li><a routerLink="/courses">Class 9–10 Board Mastery</a></li>
+          <li><a routerLink="/courses">Class 11–12 Science (PCM)</a></li>
+          <li><a routerLink="/erp">Staff &amp; Admin ERP Portal</a></li>
+        </ul>
+      </div>
+
+      <div class="footer-section contact">
+        <h3>Visit Our Center</h3>
+        <ul>
+          <li>
+            <i class="fas fa-map-marker-alt"></i>
+            <span>
+              Sai Classes, Shop No. 237, 2nd Floor<br>
+              Kakde Plaza, Karvenagar, Pune 411052
+            </span>
+          </li>
+          <li>
+            <i class="fas fa-map"></i>
+            <a href="https://g.co/kgs/SE4ZpZL" target="_blank" rel="noopener noreferrer">View on Google Maps</a>
+          </li>
+          <li>
+            <i class="fas fa-phone"></i>
+            <a href="tel:+919850023955">+91 98500 23955</a>
+          </li>
+          <li>
+            <i class="fas fa-envelope"></i>
+            <a href="mailto:saiclasses.kokate@gmail.com">saiclasses.kokate@gmail.com</a>
+          </li>
+        </ul>
+      </div>
     </div>
+
+    <div class="footer-bottom">
+      <p>&copy; {{ currentYear }} Sai Classes, Karvenagar, Pune. All rights reserved.</p>
+      <p class="hours">Mon – Sat: 7:00 AM – 8:45 PM • Sun: Weekly Tests &amp; PTM</p>
+    </div>
+  </div>
 </footer>
